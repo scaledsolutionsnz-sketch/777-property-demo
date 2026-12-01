@@ -32,6 +32,41 @@
   var gs = $("guests"), qg = parseInt(params.get("guests"), 10) || 2;
   for (var i = 1; i <= l.sleeps; i++) gs.insertAdjacentHTML("beforeend", "<option" + (i === Math.min(qg, l.sleeps) ? " selected" : "") + ">" + i + "</option>");
 
+  // ---------- Highlights ----------
+  if (l.highlights && l.highlights.length) {
+    $("stay-highlights").innerHTML = '<ul class="highlights">' + l.highlights.map(function (h) { return "<li><strong>" + U.esc(h[0]) + "</strong><span>" + U.esc(h[1]) + "</span></li>"; }).join("") + "</ul>";
+  }
+
+  // ---------- Amenities (real list from the listing) ----------
+  var am = l.amenities;
+  $("amen-top").innerHTML = am.top.map(function (a) { return "<li>" + U.esc(a) + "</li>"; }).join("");
+  $("amen-all").innerHTML = am.groups.map(function (g) { return '<div class="amen-group"><h4>' + U.esc(g[0]) + "</h4><ul>" + g[1].map(function (a) { return "<li>" + U.esc(a) + "</li>"; }).join("") + "</ul></div>"; }).join("");
+  var at = $("amen-toggle");
+  at.textContent = "Show all " + am.count + " amenities";
+  at.addEventListener("click", function () {
+    var open = $("amen-all").classList.toggle("hidden") === false;
+    $("amen-top").classList.toggle("hidden", open);
+    at.textContent = open ? "Show fewer amenities" : "Show all " + am.count + " amenities";
+    at.setAttribute("aria-expanded", open ? "true" : "false");
+    if (!open) $("amenities").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  // ---------- Nearby ----------
+  $("drive").innerHTML = l.nearby.map(function (n) { return '<li><span class="t">' + U.esc(n[0]) + '</span><span class="p">' + U.esc(n[1]) + "</span></li>"; }).join("");
+
+  // ---------- Reviews (real, copied from Airbnb) ----------
+  var rd = l.reviewData;
+  if (rd) {
+    var h = '<p class="muted">' + U.esc(rd.overall) + " on Airbnb.</p>";
+    if (rd.categories) h += '<dl class="ratings">' + rd.categories.map(function (c) { return "<div><dt>" + U.esc(c[0]) + "</dt><dd>" + U.esc(c[1]) + "</dd></div>"; }).join("") + "</dl>";
+    if (rd.mention) h += '<p class="mention"><span class="muted small">Guests mention</span> ' + rd.mention.map(function (m) { return '<span class="tag">' + U.esc(m) + "</span>"; }).join(" ") + "</p>";
+    h += '<div class="review-grid one">' + rd.reviews.map(function (r) {
+      return '<figure class="review"><blockquote>&ldquo;' + U.esc(r.text) + '&rdquo;</blockquote><figcaption><strong>' + U.esc(r.name) + "</strong>, " + U.esc(r.when) + "<span>Airbnb guest</span></figcaption></figure>";
+    }).join("") + "</div>";
+    $("reviews-body").innerHTML = h;
+    $("reviews").classList.remove("hidden");
+  }
+
   // ---------- Linked units (The Bunkers rule) ----------
   var info = U.blocked(l.id);
   if (l.group) {

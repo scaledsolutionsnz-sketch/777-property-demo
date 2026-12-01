@@ -52,6 +52,7 @@
       <div>
         <div class="stay-facts" id="stay-facts"></div>
         <div class="about-text" id="stay-about"></div>
+        <div id="stay-highlights"></div>
         <div id="stay-linked"></div>
 
         <div class="stay-block" id="availability">
@@ -62,13 +63,11 @@
           <div class="cal-actions"><div class="cal-msg" id="cal-msg" role="status"></div><button class="btn-link" type="button" id="cal-clear">Clear dates</button></div>
         </div>
 
-        <div class="stay-block">
+        <div class="stay-block" id="amenities">
           <h2>Amenities</h2>
-          <ul class="amenities">
-            <li>Wifi</li><li>Full kitchen</li><li>Free parking on site</li><li>Washing machine</li>
-            <li>Heating</li><li>Linen and towels</li><li>Self check-in</li><li>Outdoor area</li>
-          </ul>
-          <p class="small muted">Full amenities list for each home <span class="tbc">to confirm</span>.</p>
+          <ul class="amenities" id="amen-top"></ul>
+          <div class="amen-all hidden" id="amen-all"></div>
+          <button class="btn btn-outline btn-sm mt-2" id="amen-toggle" type="button" aria-expanded="false" aria-controls="amen-all">Show all amenities</button>
         </div>
 
         <div class="stay-block">
@@ -80,6 +79,17 @@
             <dt>House rules</dt><dd><span class="tbc">to confirm</span></dd>
             <dt>Cancellation</dt><dd><span class="tbc">to confirm</span></dd>
           </dl>
+        </div>
+
+        <div class="stay-block hidden" id="reviews">
+          <h2>Guest reviews</h2>
+          <div id="reviews-body"></div>
+        </div>
+
+        <div class="stay-block" id="nearby">
+          <h2>Nearby</h2>
+          <p class="muted">Approximate drive times.</p>
+          <ol class="drive" id="drive"></ol>
         </div>
 
         <div class="stay-block">
@@ -152,7 +162,7 @@
         <h5>Stay</h5>
         <ul>
           <li><a href="stays.html">All holiday homes</a></li>
-          <li><a href="stay.html?id=panoramic">Panoramic Views House</a></li>
+          <li><a href="stay.html?id=panoramic">The Barn &amp; Bivvy</a></li>
           <li><a href="stay.html?id=the-bunkers">The Bunkers</a></li>
           <li><a href="stay.html?id=townhouse-a">The town-houses</a></li>
         </ul>
