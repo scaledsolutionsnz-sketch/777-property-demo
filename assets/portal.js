@@ -3,7 +3,7 @@
   "use strict";
   var U = window.U777;
   var $ = function (id) { return document.getElementById(id); };
-  var IMG = function (id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 500) + "&q=70"; };
+  var IMG = function (id) { return "../img/stays/" + id; }; // the family's own listing photos
   var DEMO_TODAY = new Date(2026, 11, 1);
   var today = U.today() > DEMO_TODAY ? U.today() : DEMO_TODAY;
   var daysUntil = function (d) { return Math.round((d - today) / 864e5); };
@@ -28,22 +28,22 @@
     return h + "</div>";
   };
   var REPORTS = {
-    r1: { date: "14 Oct 2026", type: "Routine inspection", who: "Mac", cond: "Good", photos: ["1600210492486-724fe5c67fb0", "1600489000022-c2086d79f9d4", "1595526114035-0d45ed16cfbf"],
+    r1: { date: "14 Oct 2026", type: "Routine inspection", who: "Mac", cond: "Good", photos: ["th-a/02.jpg", "th-a/06.jpg", "th-a/04.jpg"],
       rooms: [["Entrance and hallway", "Good", "Clean, no marks."], ["Lounge", "Good", "Heat pump working. Filter due for a clean."], ["Kitchen", "Good", "Clean. Oven and rangehood fine."], ["Bathroom", "Good", "Extractor fan working, no mould."], ["Bedrooms (3)", "Good", "Tidy, curtains and windows fine."], ["Outside", "Good", "Lawns mowed, gutters clear."]],
       notes: "Tenants keeping the place well. Heat pump filter clean booked with the tenant's okay." },
-    r2: { date: "15 Jul 2026", type: "Routine inspection", who: "Jake", cond: "Good", photos: ["1554995207-c18c203602cb", "1556911220-bff31c812dba", "1522771739844-6a9f6d5f14af"],
+    r2: { date: "15 Jul 2026", type: "Routine inspection", who: "Jake", cond: "Good", photos: ["th-a/03.jpg", "th-b/06.jpg", "th-b/10.jpg"],
       rooms: [["Entrance and hallway", "Good", ""], ["Lounge", "Good", ""], ["Kitchen", "Good", ""], ["Bathroom", "Good", "Fan in use, ceiling clean."], ["Bedrooms (3)", "Good", "Some condensation on bedroom 2 window, advised to air daily."], ["Smoke alarms", "Good", "All tested and working."]],
       notes: "No issues. Smoke alarms tested and all working. Gardens tidy." },
-    r3: { date: "16 Apr 2026", type: "Routine inspection", who: "Mac", cond: "Fair", photos: ["1584622650111-993a426fbf0a", "1552321554-5fefe8c9ef14", "1600210492486-724fe5c67fb0"],
+    r3: { date: "16 Apr 2026", type: "Routine inspection", who: "Mac", cond: "Fair", photos: ["th-b/11.jpg", "th-a/05.jpg", "th-a/02.jpg"],
       rooms: [["Entrance and hallway", "Good", ""], ["Lounge", "Good", ""], ["Kitchen", "Good", ""], ["Bathroom", "Fair", "Mould on ceiling above shower. No extractor fan."], ["Bedrooms (3)", "Good", ""], ["Outside", "Good", ""]],
       notes: "Recommend an extractor fan in the bathroom. Quote sent to owner, approved 20 Apr, installed 28 Apr." },
-    r4: { date: "22 Jan 2026", type: "Ingoing inspection", who: "Mac", cond: "Good", photos: ["1570129477492-45c003edd2be", "1600489000022-c2086d79f9d4", "1595526114035-0d45ed16cfbf"],
+    r4: { date: "22 Jan 2026", type: "Ingoing inspection", who: "Mac", cond: "Good", photos: ["th-a/07.jpg", "th-a/06.jpg", "th-a/04.jpg"],
       rooms: [["Entrance and hallway", "Good", "Freshly painted."], ["Lounge", "Good", ""], ["Kitchen", "Good", "Oven cleaned."], ["Bathroom", "Good", ""], ["Bedrooms (3)", "Good", "Carpets professionally cleaned."], ["Outside", "Good", ""]],
       notes: "Ingoing condition recorded with 41 photos. Signed by Jess and Tom Walker on 22 Jan 2026." },
-    r5: { date: "15 Dec 2025", type: "Outgoing inspection", who: "Harry", cond: "Fair", photos: ["1595526114035-0d45ed16cfbf", "1600210492486-724fe5c67fb0", "1556911220-bff31c812dba"],
+    r5: { date: "15 Dec 2025", type: "Outgoing inspection", who: "Harry", cond: "Fair", photos: ["th-a/04.jpg", "th-a/02.jpg", "th-b/06.jpg"],
       rooms: [["Entrance and hallway", "Good", ""], ["Lounge", "Good", ""], ["Kitchen", "Good", ""], ["Bathroom", "Fair", "Light mould on ceiling."], ["Bedroom 2", "Fair", "Carpet stain near window."], ["Outside", "Good", ""]],
       notes: "Carpet clean in bedroom 2 agreed with outgoing tenants, cost taken from bond by agreement." },
-    r6: { date: "12 Feb 2024", type: "Ingoing inspection", who: "Mac", cond: "Good", photos: ["1570129477492-45c003edd2be", "1554995207-c18c203602cb", "1522771739844-6a9f6d5f14af"],
+    r6: { date: "12 Feb 2024", type: "Ingoing inspection", who: "Mac", cond: "Good", photos: ["th-a/07.jpg", "th-a/03.jpg", "th-b/10.jpg"],
       rooms: [["Entrance and hallway", "Good", ""], ["Lounge", "Good", ""], ["Kitchen", "Good", ""], ["Bathroom", "Good", ""], ["Bedrooms (3)", "Good", ""], ["Outside", "Good", ""]],
       notes: "Ingoing condition recorded with 36 photos." }
   };

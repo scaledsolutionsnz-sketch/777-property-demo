@@ -1270,3 +1270,19 @@ html { scroll-behavior: auto; }
 [data-reveal], [data-reveal-group] > *, [data-split], .split-line { opacity: 1 !important; transform: none !important; visibility: visible !important; will-change: auto !important; }
 .motion:not(.motion-ready) [data-split] { visibility: visible; }
 html { scroll-padding-top: 96px; }
+
+/* 2 Dec tidy: one floating card at a time, keep the footer clear, readable hero accent */
+body:has(.tour-card) .promo { display: none; }
+.tour-card, .tour-launch { transition: opacity .25s var(--ease); }
+body.footer-in-view .tour-card, body.footer-in-view .tour-launch { opacity: 0; pointer-events: none; }
+.hero h1 { text-shadow: 0 2px 22px rgba(5,12,8,.35); }
+.hero h1 em { color: #e2c486; text-shadow: 0 2px 16px rgba(5,12,8,.6); }
+
+/* Airbnb sync panel on the bookings calendar */
+.sync-card .card-head p { max-width: 620px; margin-top: 4px; }
+.sync-list { list-style: none; margin: 0; padding: 6px 20px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 28px; }
+.sync-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.sync-st { display: inline-flex; align-items: center; gap: 7px; color: var(--ok); font-size: .82rem; white-space: nowrap; }
+.sync-st b { font-weight: 500; }
+.sync-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(47,107,71,.18); }
+@media (max-width: 640px) { .sync-list { padding: 4px 14px 10px; } }

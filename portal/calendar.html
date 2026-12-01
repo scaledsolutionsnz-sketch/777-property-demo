@@ -24,7 +24,6 @@
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="portal-body">
@@ -43,6 +42,17 @@
 
 <div class="page-title">
   <div><h1>Bookings calendar</h1><p>Airbnb and direct bookings for all six homes on one calendar. <span class="sync"><i></i>Airbnb calendars synced 4 minutes ago</span></p></div>
+</div>
+<div class="card sync-card" id="sync-card">
+  <div class="card-head"><div><h2>Airbnb sync</h2><p class="small muted mb-0">New Airbnb bookings come in on their own every few minutes. Direct bookings are sent back to Airbnb, which blocks those nights, usually within a few hours.</p></div><button class="btn btn-outline btn-sm" type="button" id="sync-now">Sync now</button></div>
+  <ul class="sync-list">
+    <li><span>The Barn &amp; Bivvy</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+    <li><span>The Bunkers</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+    <li><span>Bunker 1</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+    <li><span>Bunker 2</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+    <li><span>Town-house A</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+    <li><span>Town-house B</span><span class="sync-st"><i></i><b>Synced 4 min ago</b></span></li>
+  </ul>
 </div>
 <div class="card cal-card" id="cal-wrap">
   <div class="cal-bar">
@@ -105,5 +115,21 @@
 <script src="../assets/portal.js" defer></script>
 <script src="../assets/calendar.js" defer></script>
 <script src="../assets/tour.js" defer></script>
+<script>
+/* Demo only: "Sync now" shows what a manual refresh of the Airbnb calendars looks like. */
+(function () {
+  var b = document.getElementById("sync-now"); if (!b) return;
+  var labels = document.querySelectorAll("#sync-card .sync-st b"), top = document.querySelector(".page-title .sync");
+  b.addEventListener("click", function () {
+    b.disabled = true; b.textContent = "Syncing...";
+    labels.forEach(function (l) { l.textContent = "Checking Airbnb..."; });
+    setTimeout(function () {
+      labels.forEach(function (l) { l.textContent = "Synced just now"; });
+      if (top) top.lastChild.textContent = "Airbnb calendars synced just now";
+      b.disabled = false; b.textContent = "Sync now";
+    }, 1400);
+  });
+})();
+</script>
 </body>
 </html>

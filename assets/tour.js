@@ -42,7 +42,7 @@
   function panel() {
     var i = st.i, s = STEPS[i], intro = i < 0, there = !intro && onStep(s);
     var h = '<div class="tour-card" role="dialog" aria-label="Demo tour"><div class="tc-top"><span>' + (intro ? "Demo tour" : "Step " + (i + 1) + " of " + STEPS.length) + '</span><button type="button" class="tc-x" aria-label="End the tour">&times;</button></div>';
-    if (intro) h += "<h4>See what the system does</h4><p>Eight short stops across the website and the portals. About two minutes.</p>";
+    if (intro) h += "<h4>Built for 777 Property</h4><p>Here's what your new system would do, in eight short stops across your website and portals. About two minutes.</p>";
     else h += "<h4>" + s.t + "</h4><p>" + s.d + "</p>";
     h += '<div class="tc-bar"><span style="width:' + (intro ? 4 : (i + 1) / STEPS.length * 100) + '%"></span></div><div class="tc-btns">';
     if (!intro && i > 0) h += '<button type="button" class="tc-back">Back</button>';
@@ -80,7 +80,11 @@
   }
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
   var fresh = nav.type === "reload" || !document.referrer || document.referrer.indexOf(location.host) < 0;
-  if (st.on && !(isHome && fresh)) panel();
+  // The footer: step the tour card out of the way so it never covers the footer text.
+  var ft = document.querySelector(".site-footer");
+  if (ft && "IntersectionObserver" in window) new IntersectionObserver(function (e) { document.body.classList.toggle("footer-in-view", e[0].isIntersecting); }, { threshold: 0.01 }).observe(ft);
+  // Only an active tour (Start pressed) follows you to other pages; the welcome card itself only opens on the home page.
+  if (st.on && st.i >= 0 && !(isHome && fresh)) panel();
   else if (isHome && !st.finished) { st = { on: true, i: -1 }; set(st); panel(); }
   else { if (st.finished && isHome) { st = {}; set(st); } launcher(); }
 })();
