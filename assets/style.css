@@ -1264,3 +1264,9 @@ body.tour-on .hero-content { padding-bottom: 92px; } body.tour-on .site-footer {
 body.tour-on .hero-cap, body:has(.promo.show) .hero-cap { opacity: 0; transition: opacity .2s; }
 @media (max-width: 1000px) { body.tour-home.search-in-view .tour-card, body.tour-home.search-in-view .tour-launch { display: none; } }
 @media (max-width: 560px) { body:has(.promo.show) .tour-card { bottom: 86px; } }
+
+/* Scroll animation removed: nothing is hidden or moved while it waits to scroll into view. */
+html { scroll-behavior: auto; }
+[data-reveal], [data-reveal-group] > *, [data-split], .split-line { opacity: 1 !important; transform: none !important; visibility: visible !important; will-change: auto !important; }
+.motion:not(.motion-ready) [data-split] { visibility: visible; }
+html { scroll-padding-top: 96px; }
