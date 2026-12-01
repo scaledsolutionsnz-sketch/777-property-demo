@@ -224,7 +224,7 @@
   if (slides.length > 1 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     var cur = 0, cap = document.getElementById("hero-cap");
     setInterval(function () {
-      if (document.hidden) return;
+      if (document.hidden || window.scrollY > window.innerHeight * 1.2) return; // no slideshow work while the hero is off screen
       var old = slides[cur];
       cur = (cur + 1) % slides.length;
       old.classList.add("was"); old.classList.remove("on");

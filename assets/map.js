@@ -3,12 +3,18 @@
   "use strict";
   var box = document.getElementById("area-map");
   if (!box) return;
-  var tries = 0;
-  (function boot() {
-    if (window.L) return start();
+  var tries = 0, started = false;
+  function boot() {
+    if (started) return;
+    if (window.L) { started = true; return start(); }
     if (++tries > 80) return; // Leaflet never loaded (offline): the list beside the map still works
     setTimeout(boot, 100);
-  })();
+  }
+  // Only build the map once it is about to scroll into view, so it costs nothing while scrolling the rest of the page.
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); boot(); } }, { rootMargin: "500px 0px" });
+    io.observe(box);
+  } else boot();
 
   function start() {
     var HOME = [-38.0100, 175.3240];
