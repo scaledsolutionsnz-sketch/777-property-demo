@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cleaning | 777 Property</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta name="theme-color" content="#0f1f17">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>(function(){var d=document.documentElement;if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("motion");setTimeout(function(){d.classList.add("motion-ready")},3000);}})();</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="app">
+  <aside class="app-side">
+    <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
+    <div class="app-mobile-head"><a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a><a class="out" href="index.html">Sign out</a></div>
+    <h5>Staff</h5>
+    <nav aria-label="Portal"><a href="#top" class="active">Cleaning</a><a href="#cleans">Upcoming cleans</a><a href="property-file.html">Property File</a><a href="owner.html">Owner view</a></nav>
+    <div class="side-foot"><span>Property</span><strong>All six family homes</strong><a href="../index.html">Back to website</a></div>
+  </aside>
+  <div class="app-col">
+    <div class="app-top"><div class="crumb">Staff / <b>Cleaning</b></div><div class="app-user"><span>Signed in as Mac (staff)</span><a href="index.html">Sign out</a></div></div>
+    <div class="sample-banner"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a></span></div>
+    <main class="app-main" id="top">
+
+<div class="page-title">
+  <div><h1>Cleaning</h1><p>A clean is added automatically after every checkout, on every channel. Cleaning is part of the owner's 25%.</p></div>
+  <div class="btn-row"><select id="cl-filter" aria-label="Filter by home" style="width:auto;padding:8px 12px;font-size:.88rem"><option value="">All homes</option><option value="panoramic">Panoramic Views House</option><option value="townhouse-a">Town-house A</option><option value="townhouse-b">Town-house B</option><option value="bunker-1">Bunker 1</option><option value="bunker-2">Bunker 2</option><option value="the-bunkers">The Bunkers</option></select><select id="cl-show" aria-label="Show" style="width:auto;padding:8px 12px;font-size:.88rem"><option value="todo">To do</option><option value="all">All</option><option value="done">Done</option></select></div>
+</div>
+<div class="pstats" id="cl-stats"></div>
+<div class="card" id="cleans">
+  <div class="card-head"><h2>Upcoming cleans</h2><span class="sub">Checkout 10:00 am, next check-in from 3:00 pm (times <span class="tbc">to confirm</span>)</span></div>
+  <div class="card-body flush"><table class="table stack" id="cl-table"><thead><tr><th>Home</th><th class="nowrap">Checkout</th><th class="nowrap">Next check-in</th><th>Who</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+</div>
+<div class="cols-2">
+  <div class="card">
+    <div class="card-head"><h2>Standard checklist</h2><span class="sub">Every clean</span></div>
+    <div class="card-body"><ul class="ticks" id="cl-standard"></ul></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>How cleans are created</h2></div>
+    <div class="card-body small">
+      <p>When a guest checks out on Airbnb or a direct booking, a clean is added here for that home with the next check-in time, so a same-day turnaround is easy to spot.</p>
+      <p class="mb-0">The Bunkers rule applies: a checkout from The Bunkers creates a clean for Bunker 1 and Bunker 2 together. Who does each clean <span class="tbc">to confirm</span>; it's one of the family for now.</p>
+    </div>
+  </div>
+</div>
+<div class="modal" id="cl-modal" role="dialog" aria-modal="true" aria-labelledby="cl-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="cl-title">Clean</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="cl-body"></div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/listings.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/portal.js" defer></script>
+<script src="../assets/cleaning.js" defer></script>
+</body>
+</html>

@@ -59,7 +59,7 @@
         '<dl class="dl"><dt>Property</dt><dd>12 Sample Street, Te Awamutu 3800</dd><dt>Inspector</dt><dd>' + d.who + '</dd><dt>Overall</dt><dd><span class="status ' + condCls(d.cond) + '">' + d.cond + "</span></dd></dl>" +
         '<h4>Room by room</h4><div class="card" style="margin:0"><table class="table stack"><thead><tr><th>Area</th><th>Condition</th><th>Notes</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
         "<h4>Summary</h4><p>" + d.notes + "</p>" +
-        '<h4>Photos</h4><div class="report-photos">' + d.photos.map(function (p) { return '<div class="photo"><img src="' + IMG(p, 400) + '" alt="Inspection photo"><span class="photo-tag">Sample</span></div>'; }).join("") + "</div>" +
+        '<h4>Photos</h4><div class="report-photos">' + d.photos.map(function (p) { return '<div class="photo"><img src="' + IMG(p, 400) + '" alt="Inspection photo" width="400" height="300" loading="lazy"></div>'; }).join("") + "</div>" +
         '<div class="btn-row mt-2"><button class="btn btn-sm" type="button" data-pdf>Download PDF</button><button class="btn btn-outline btn-sm" type="button" data-close>Close</button></div>' +
         '<p class="form-note mt-1 mb-0">Sample report. The real report template will match the one 777 uses now.</p></div>';
       U.openModal(modal);
@@ -167,22 +167,33 @@
       }
       BOOKED.push([$("bl-from").value, $("bl-to").value, "an owner block"]);
       var tb = document.querySelector("#blocks tbody");
-      tb.insertAdjacentHTML("afterbegin", '<tr class="new-row"><td data-label="From">' + U.fmt(a) + '</td><td data-label="To">' + U.fmt(b) + '</td><td data-label="Reason">' + U.esc($("bl-reason").value) + '</td><td data-label="Note">' + (U.esc($("bl-note").value) || "") + '</td><td data-label="" class="num"><span class="status ok">Blocked on all channels</span></td></tr>');
+      tb.insertAdjacentHTML("afterbegin", '<tr class="new-row"><td data-label="From">' + U.fmt(a) + '</td><td data-label="To">' + U.fmt(b) + '</td><td data-label="Reason">' + U.esc($("bl-reason").value) + '</td><td data-label="Note">' + (U.esc($("bl-note").value) || "") + '</td><td data-label="Status"><span class="status ok">Blocked on all channels</span></td></tr>');
       msg.style.color = "var(--ok)";
       msg.textContent = "Done. " + U.fmt(a) + " to " + U.fmt(b) + " is blocked on Airbnb and direct booking.";
     });
   }
+
+  // ---------- Owner: message threads (owner and 777 only, never guest chats) ----------
+  document.querySelectorAll("[data-thread]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-thread]").forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("btn-outline", !on); x.setAttribute("aria-selected", on ? "true" : "false");
+        $(x.dataset.thread).classList.toggle("hidden", !on);
+      });
+    });
+  });
 
   // ---------- Owner: messages ----------
   if ($("msg-form")) {
     $("msg-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var t = $("msg-text").value.trim(); if (!t) return;
-      var th = $("thread");
-      th.insertAdjacentHTML("beforeend", '<div style="border-left:3px solid var(--line-2);padding:4px 0 4px 12px;margin-bottom:14px"><div class="small muted">You &middot; ' + nowStamp() + "</div><div>" + U.esc(t) + "</div></div>");
+      var th = document.querySelector(".thread:not(.hidden)");
+      th.insertAdjacentHTML("beforeend", '<div class="msg"><div class="small">You &middot; ' + nowStamp() + "</div><div>" + U.esc(t) + "</div></div>");
       $("msg-text").value = "";
       setTimeout(function () {
-        th.insertAdjacentHTML("beforeend", '<div style="border-left:3px solid var(--green-2);padding:4px 0 4px 12px;margin-bottom:14px"><div class="small muted">777 Property &middot; just now</div><div>Thanks Sarah, got it. One of us will reply shortly. (Demo reply)</div></div>');
+        th.insertAdjacentHTML("beforeend", '<div class="msg staff"><div class="small">777 Property &middot; just now</div><div>Thanks Sarah, got it. One of us will reply shortly. (Demo reply)</div></div>');
       }, 900);
     });
   }

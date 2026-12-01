@@ -2,45 +2,46 @@
 <html lang="en-NZ">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in | 777 Property</title>
 <meta name="description" content="Sign in to the 777 Property owner, landlord and tenant portals.">
-<meta name="theme-color" content="#22402f">
+<meta name="theme-color" content="#0f1f17">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("motion");setTimeout(function(){d.classList.add("motion-ready")},3000);}})();</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-<div class="sample-banner"><div class="wrap-fluid"><span><strong>Sample data, for demonstration.</strong> Pick a portal below to look around.</span><span><a href="../index.html">Back to website</a></span></div></div>
 <div class="signin">
-  <div class="signin-side" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1400&q=72')">
-    <div>
-      <a class="wordmark" href="../index.html" style="color:#fff">777 Property</a>
-      <h2 class="mt-1">Your property, your bookings and your paperwork, in one place.</h2>
-    </div>
+  <div class="signin-side">
+    <div class="ph-media"><img src="../img/stays/panoramic/05.jpg" alt="Spring at Panoramic Views House" width="1400" height="933"></div>
+    <div><a class="logo " href="../index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a></div>
+    <div><h2>Your property, your bookings and your paperwork, <em>in one place.</em></h2></div>
   </div>
   <div class="signin-main">
-    <h1 style="font-size:1.8rem">Sign in</h1>
-    <p class="muted">Owners, landlords and tenants use the same login.</p>
+    <h1>Sign in</h1>
+    <p class="muted">Owners, landlords, tenants and staff use the same login.</p>
     <form class="form" id="signin-form" novalidate>
       <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" required></div>
       <button class="btn btn-block" type="submit">Sign in</button>
       <p class="form-note mb-0" id="si-msg">Or we can email you a sign-in link instead.</p>
     </form>
-    <div class="or-rule">Demo: view a sample portal</div>
+    <div class="or-rule">Demo: sample portals</div>
     <a class="choice" href="owner.html"><strong>Owner</strong><span>Holiday home owner: bookings, block dates, monthly statement</span></a>
     <a class="choice" href="property-file.html"><strong>Landlord / Property File</strong><span>Inspections, tenancy agreement and documents for a rental</span></a>
     <a class="choice" href="tenant.html"><strong>Tenant</strong><span>Your tenancy, inspection notices and maintenance requests</span></a>
+    <a class="choice" href="cleaning.html"><strong>Staff</strong><span>Cleaning schedule, created after every checkout</span></a>
+    <p class="small muted mt-2"><a href="../index.html">Back to the website</a>. Sample data only.</p>
   </div>
 </div>
-<script src="../assets/app.js"></script>
 <script>
 document.getElementById("signin-form").addEventListener("submit", function (e) {
   e.preventDefault();
