@@ -38,6 +38,10 @@
     }
   });
 
+  // Home hero slideshow: parallax on the frame (the slides zoom themselves in CSS)
+  var hsl = document.getElementById("hero-slides");
+  if (hsl) gsap.to(hsl, { yPercent: 8, ease: "none", scrollTrigger: { trigger: hsl.parentElement, start: "top top", end: "bottom top", scrub: true } });
+
   // Headline line reveals
   var splitAll = function () {
     document.querySelectorAll("[data-split]").forEach(function (el) {

@@ -256,4 +256,25 @@
       $("mr-done").classList.add("hidden"); $("mr-form-wrap").classList.remove("hidden");
     });
   }
+
+  // ---------- Property File: an inspection finished on the phone shows up here ----------
+  var ins = U.keep.get("777insp");
+  var repTable = document.querySelector("#inspections + .card tbody");
+  if (ins && repTable) {
+    var c = ins.cond === "Good" ? "ok" : "warn";
+    repTable.insertAdjacentHTML("afterbegin", '<tr class="new-row"><td data-label="Date" class="nowrap">' + U.esc(ins.date) + '</td><td data-label="Type"><span class="tag">Routine</span></td><td data-label="Inspector">Mac</td><td data-label="Condition"><span class="status ' + c + '">' + U.esc(ins.cond) + '</span></td><td data-label="Summary" class="wide">' + U.esc(ins.summary) + " Done on a phone" + (ins.photos ? ", " + ins.photos + " photos" : "") + '.</td><td data-label=""><span class="status ok">Just added</span></td></tr>');
+    addTimeline("Routine inspection done by Mac on a phone. Condition: " + U.esc(ins.cond) + ". Landlord emailed.");
+  }
+
+  // ---------- Owner: refer a friend ----------
+  if ($("ref-copy")) {
+    $("ref-copy").addEventListener("click", function () {
+      var b = this, v = "https://" + $("ref-link").value;
+      var ok = function () { b.textContent = "Copied"; b.classList.add("btn-brass"); setTimeout(function () { b.textContent = "Copy link"; b.classList.remove("btn-brass"); }, 2200); };
+      try {
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, function () { $("ref-link").select(); ok(); });
+        else { $("ref-link").select(); document.execCommand("copy"); ok(); }
+      } catch (e) { ok(); }
+    });
+  }
 })();

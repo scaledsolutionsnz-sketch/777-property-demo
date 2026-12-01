@@ -1,4 +1,5 @@
-/* 777 Property: listing data. Rates and bookings are sample data for the demo. */
+/* 777 Property: listing data. Rates and bookings are sample data for the demo.
+   Booking rows: [check-in, check-out, source (airbnb, direct, owner, maint), guest or reason, guests] */
 window.LISTINGS = {
  "panoramic": {
   "id": "panoramic",
@@ -28,24 +29,60 @@ window.LISTINGS = {
   "group": null,
   "bookings": [
    [
+    "2026-11-27",
+    "2026-12-01",
+    "airbnb",
+    "Hannah W.",
+    8
+   ],
+   [
+    "2026-12-04",
+    "2026-12-06",
+    "direct",
+    "Tama R.",
+    6
+   ],
+   [
     "2026-12-11",
-    "2026-12-14"
+    "2026-12-14",
+    "airbnb",
+    "Grace L.",
+    10
+   ],
+   [
+    "2026-12-18",
+    "2026-12-21",
+    "direct",
+    "Wilson family",
+    9
    ],
    [
     "2026-12-26",
-    "2027-01-03"
+    "2027-01-03",
+    "airbnb",
+    "Fraser group",
+    11
    ],
    [
     "2027-01-15",
-    "2027-01-18"
+    "2027-01-18",
+    "direct",
+    "Nikau P.",
+    7
    ],
    [
     "2027-02-05",
-    "2027-02-08"
+    "2027-02-08",
+    "airbnb",
+    "Chloe B.",
+    6
    ],
    [
     "2027-03-12",
-    "2027-03-15"
+    "2027-03-15",
+    "airbnb",
+    "Ollie S.",
+    4
    ]
   ],
   "photos": [
@@ -350,24 +387,53 @@ window.LISTINGS = {
   "group": null,
   "bookings": [
    [
+    "2026-12-01",
+    "2026-12-03",
+    "direct",
+    "Hamish T.",
+    4
+   ],
+   [
     "2026-12-04",
-    "2026-12-07"
+    "2026-12-07",
+    "airbnb",
+    "Emma R.",
+    3
+   ],
+   [
+    "2026-12-09",
+    "2026-12-11",
+    "maint",
+    "Carpet clean",
+    0
    ],
    [
     "2026-12-18",
-    "2026-12-27"
+    "2026-12-27",
+    "airbnb",
+    "Priya S.",
+    5
    ],
    [
     "2027-01-02",
-    "2027-01-05"
+    "2027-01-05",
+    "direct",
+    "Sam K.",
+    2
    ],
    [
     "2027-01-22",
-    "2027-01-25"
+    "2027-01-25",
+    "airbnb",
+    "Mere H.",
+    4
    ],
    [
     "2027-02-12",
-    "2027-02-15"
+    "2027-02-15",
+    "airbnb",
+    "Jack D.",
+    3
    ]
   ],
   "photos": [
@@ -593,24 +659,46 @@ window.LISTINGS = {
   "group": null,
   "bookings": [
    [
+    "2026-11-30",
+    "2026-12-03",
+    "airbnb",
+    "Ruby C.",
+    2
+   ],
+   [
     "2026-12-10",
-    "2026-12-13"
+    "2026-12-13",
+    "airbnb",
+    "Daniel K.",
+    6
    ],
    [
     "2026-12-13",
-    "2026-12-16"
+    "2026-12-16",
+    "direct",
+    "Isla F.",
+    3
    ],
    [
     "2026-12-23",
-    "2027-01-02"
+    "2027-01-02",
+    "owner",
+    "Family Christmas",
+    6
    ],
    [
     "2027-01-15",
-    "2027-01-18"
+    "2027-01-18",
+    "airbnb",
+    "Tom N.",
+    4
    ],
    [
     "2027-02-05",
-    "2027-02-08"
+    "2027-02-08",
+    "direct",
+    "Aroha M.",
+    5
    ]
   ],
   "photos": [
@@ -833,16 +921,39 @@ window.LISTINGS = {
   "group": "bunkers",
   "bookings": [
    [
+    "2026-12-01",
     "2026-12-04",
-    "2026-12-06"
+    "airbnb",
+    "Ben C.",
+    1
+   ],
+   [
+    "2026-12-04",
+    "2026-12-06",
+    "airbnb",
+    "Sophie L.",
+    2
+   ],
+   [
+    "2026-12-07",
+    "2026-12-09",
+    "maint",
+    "Heat pump service",
+    0
    ],
    [
     "2026-12-17",
-    "2026-12-20"
+    "2026-12-20",
+    "direct",
+    "Rawiri T.",
+    2
    ],
    [
     "2027-01-29",
-    "2027-02-01"
+    "2027-02-01",
+    "airbnb",
+    "Mia J.",
+    2
    ]
   ],
   "photos": [
@@ -1081,16 +1192,39 @@ window.LISTINGS = {
   "group": "bunkers",
   "bookings": [
    [
+    "2026-11-28",
+    "2026-12-01",
+    "airbnb",
+    "Olivia H.",
+    3
+   ],
+   [
     "2026-12-09",
-    "2026-12-12"
+    "2026-12-12",
+    "airbnb",
+    "Ella G.",
+    2
+   ],
+   [
+    "2026-12-17",
+    "2026-12-19",
+    "airbnb",
+    "Jordan P.",
+    2
    ],
    [
     "2026-12-28",
-    "2027-01-02"
+    "2027-01-02",
+    "direct",
+    "Patel family",
+    4
    ],
    [
     "2027-02-19",
-    "2027-02-21"
+    "2027-02-21",
+    "airbnb",
+    "Kate W.",
+    2
    ]
   ],
   "photos": [
@@ -1310,15 +1444,24 @@ window.LISTINGS = {
   "bookings": [
    [
     "2026-12-22",
-    "2026-12-25"
+    "2026-12-25",
+    "direct",
+    "Morgan work crew",
+    6
    ],
    [
     "2027-01-08",
-    "2027-01-11"
+    "2027-01-11",
+    "airbnb",
+    "Anna V.",
+    5
    ],
    [
     "2027-03-05",
-    "2027-03-08"
+    "2027-03-08",
+    "airbnb",
+    "Ngaio T.",
+    4
    ]
   ],
   "photos": [
@@ -1511,3 +1654,11 @@ window.LISTINGS = {
   "reviewData": null
  }
 };
+/* Keep the sample calendar current: bookings were written for 1 Dec 2026 and move forward with today's date. */
+(function () {
+  var a = new Date(2026, 11, 1), t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var s = Math.max(0, Math.round((t - a) / 864e5)); window.DEMO_SHIFT = s; if (!s) return;
+  var f = function (iso) { var p = iso.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2] + s);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  Object.keys(window.LISTINGS).forEach(function (k) { window.LISTINGS[k].bookings.forEach(function (b) { b[0] = f(b[0]); b[1] = f(b[1]); }); });
+})();

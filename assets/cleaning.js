@@ -5,8 +5,7 @@
   var $ = function (id) { return document.getElementById(id); };
   if (!$("cl-table") || !L) return;
 
-  var DEMO_TODAY = new Date(2026, 11, 1);
-  var today = U.today() > DEMO_TODAY ? U.today() : DEMO_TODAY;
+  var today = U.demoToday();
   var CHECKLIST = [
     "Strip beds and remake with fresh linen",
     "Fresh towels in every bathroom",
@@ -25,13 +24,14 @@
   var cleans = [];
   Object.keys(L).forEach(function (id) {
     var l = L[id];
-    var linkedIds = l.group ? Object.keys(L).filter(function (k) { return L[k].group === l.group; }) : [id];
+    var linkedIds = id === "the-bunkers" ? ["the-bunkers", "bunker-1", "bunker-2"] : l.group ? [id, "the-bunkers"] : [id];
     l.bookings.forEach(function (b, i) {
+      if (b[2] === "maint") return; // a maintenance block needs no clean
       var out = U.parse(b[1]);
       // next check-in on this home or any linked unit
       var next = null;
       linkedIds.forEach(function (k) {
-        L[k].bookings.forEach(function (x) { var s = U.parse(x[0]); if (s >= out && (!next || s < next.d)) next = { d: s, name: L[k].name }; });
+        L[k].bookings.forEach(function (x) { if (x[2] === "maint") return; var s = U.parse(x[0]); if (s >= out && (!next || s < next.d)) next = { d: s, name: L[k].name }; });
       });
       cleans.push({
         key: id + "-" + i, id: id, home: l.name + (id === "the-bunkers" ? " (Bunker 1 + Bunker 2)" : ""),
@@ -41,9 +41,10 @@
     });
   });
   // A few completed cleans from late November (sample history)
-  [["panoramic", "2026-11-30", "2026-12-11"], ["townhouse-a", "2026-11-29", "2026-12-04"], ["bunker-2", "2026-11-28", "2026-12-09"], ["townhouse-b", "2026-11-27", "2026-12-10"]].forEach(function (h, i) {
+  var sh = window.DEMO_SHIFT || 0;
+  [["townhouse-a", "2026-11-29", "2026-12-01"], ["townhouse-b", "2026-11-27", "2026-11-30"], ["bunker-1", "2026-11-26", "2026-12-01"], ["panoramic", "2026-11-24", "2026-11-27"]].forEach(function (h, i) {
     var l = L[h[0]];
-    cleans.push({ key: "past-" + i, id: h[0], home: l.name, out: U.parse(h[1]), next: { d: U.parse(h[2]), name: l.name }, beds: l.beds, baths: l.baths, done: true });
+    cleans.push({ key: "past-" + i, id: h[0], home: l.name, out: U.addDays(U.parse(h[1]), sh), next: { d: U.addDays(U.parse(h[2]), sh), name: l.name }, beds: l.beds, baths: l.baths, done: true });
   });
   cleans.sort(function (a, b) { return a.out - b.out; });
   var lo = U.addDays(today, -10), hi = U.addDays(today, 60);

@@ -25,6 +25,15 @@
       get: function (k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
       set: function (k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) { /* storage blocked */ } }
     },
+    /* localStorage, JSON, never throws (private windows and blocked storage just return null) */
+    keep: {
+      get: function (k) { try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+      set: function (k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked */ } },
+      del: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* storage blocked */ } }
+    },
+    /* The demo's "today": the real date, but never before 1 Dec 2026 (when the sample data starts) */
+    demoToday: function () { var t = U.today(), a = new Date(2026, 11, 1); return t > a ? t : a; },
+    SRC: { airbnb: "Airbnb", direct: "Direct", owner: "Owner stay", maint: "Maintenance" },
     openModal: function (el) { el.classList.add("open"); document.body.classList.add("no-scroll"); var f = el.querySelector("input:not([type=hidden]), button, select, textarea"); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 30); },
     closeModal: function (el) { if (!el) return; el.classList.remove("open"); if (!document.querySelector(".modal.open")) document.body.classList.remove("no-scroll"); },
     validate: function (form) {
@@ -40,15 +49,20 @@
   };
 
   // ---------- Availability (with linked units: The Bunkers = Bunker 1 + Bunker 2) ----------
+  /* Linked units: The Bunkers <-> Bunker 1 and The Bunkers <-> Bunker 2. Bunker 1 and Bunker 2 are separate units and never block each other. */
+  U.links = function (id) {
+    var L = window.LISTINGS || {}, l = L[id];
+    if (!l || !l.group) return [];
+    if (id === "the-bunkers") return Object.keys(L).filter(function (k) { return k !== id && L[k].group === l.group; });
+    return L["the-bunkers"] ? ["the-bunkers"] : [];
+  };
   U.blocked = function (id) {
     var L = window.LISTINGS || {}, l = L[id], own = {}, linked = {};
     if (!l) return { own: own, linked: linked, ranges: [] };
     var ranges = [];
     var mark = function (b, map, name) { for (var d = U.parse(b[0]); d < U.parse(b[1]); d = U.addDays(d, 1)) { var k = U.iso(d); if (!own[k]) map[k] = name; } };
     l.bookings.forEach(function (b) { mark(b, own, l.name); ranges.push(b); });
-    if (l.group) Object.keys(L).forEach(function (k) {
-      if (k !== id && L[k].group === l.group) L[k].bookings.forEach(function (b) { mark(b, linked, L[k].name); ranges.push(b); });
-    });
+    U.links(id).forEach(function (k) { L[k].bookings.forEach(function (b) { mark(b, linked, L[k].name); ranges.push(b); }); });
     return { own: own, linked: linked, ranges: ranges };
   };
   U.isFree = function (id, inIso, outIso) {
@@ -204,6 +218,25 @@
     next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
     track.addEventListener("scroll", upd, { passive: true }); upd();
   }
+
+  // ---------- Home hero: slow crossfade with a gentle zoom (skipped for reduced motion) ----------
+  var slides = document.querySelectorAll("#hero-slides .slide");
+  if (slides.length > 1 && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var cur = 0, cap = document.getElementById("hero-cap");
+    setInterval(function () {
+      if (document.hidden) return;
+      var old = slides[cur];
+      cur = (cur + 1) % slides.length;
+      old.classList.add("was"); old.classList.remove("on");
+      slides[cur].classList.remove("was"); slides[cur].classList.add("on");
+      if (cap) cap.textContent = slides[cur].dataset.cap || "";
+      setTimeout(function () { old.classList.remove("was"); }, 2200);
+    }, 6500);
+  }
+
+  // ---------- Home map: on a phone, start the pannable map centred on Te Awamutu ----------
+  var mp = document.getElementById("map-pan");
+  if (mp && mp.scrollWidth > mp.clientWidth) mp.scrollLeft = Math.round(mp.scrollWidth * 0.58 - mp.clientWidth / 2);
 
   // ---------- Promo card ----------
   var promo = document.getElementById("promo");

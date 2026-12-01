@@ -6,6 +6,15 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Stay | 777 Property</title>
 <meta name="description" content="A family-owned holiday home in Te Awamutu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="777 Property">
+<meta property="og:title" content="Stay | 777 Property">
+<meta property="og:description" content="A family-owned holiday home in Te Awamutu.">
+<meta property="og:image" content="https://777-property-demo.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Barn &amp; Bivvy near Lake Ngaroto, with spring blossom">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1f17">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -108,6 +117,7 @@
         </div>
         <div class="field"><label for="guests">Guests</label><select id="guests"></select></div>
         <table class="breakdown hidden" id="breakdown"></table>
+        <div class="save-line hidden" id="save-line"></div>
         <button class="btn btn-brass btn-block mt-2" id="req-btn" type="button" disabled>Request to book</button>
         <p class="form-note mt-1 mb-0" id="req-note">Choose your dates on the calendar to see the total.</p>
         <p class="form-note mt-1 mb-0">Nothing is charged until we confirm. We check each request ourselves so a night can't be booked twice.</p>
@@ -121,31 +131,81 @@
   <a class="btn btn-brass" id="mb-btn" href="#availability">Check dates</a>
 </div>
 
-<div class="modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title">
-  <div class="modal-card">
+<div class="modal co-modal" id="book-modal" role="dialog" aria-modal="true" aria-labelledby="book-title">
+  <div class="modal-card co-card">
     <div class="modal-head"><h3 id="book-title">Request to book</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <ol class="co-steps" id="co-steps" aria-label="Booking steps"><li class="on">Your trip</li><li>Your details</li><li>Payment</li><li>Done</li></ol>
     <div class="modal-body">
-      <div id="book-step-1">
-        <div class="notice mb-2" id="book-summary"></div>
+      <section class="co-step" id="co-1" aria-label="Your trip">
+        <div class="co-trip">
+          <div class="co-thumb" id="co-thumb"></div>
+          <div><strong id="co-home"></strong><div class="small muted" id="co-dates"></div></div>
+        </div>
+        <div class="field mt-2"><label for="co-guests">Guests</label><select id="co-guests"></select></div>
+        <table class="breakdown" id="co-break"></table>
+        <div class="save-line" id="co-save"></div>
+        <p class="form-note">Request to book: we check every request ourselves so a night can't be booked twice. Your card is only charged once we confirm.</p>
+        <button class="btn btn-brass btn-block" type="button" id="co-next-1">Continue</button>
+      </section>
+
+      <section class="co-step hidden" id="co-2" aria-label="Your details">
         <form class="form" id="book-form" novalidate>
           <div class="form-grid">
-            <div class="field"><label for="b-name">Full name</label><input id="b-name" type="text" required autocomplete="name"></div>
-            <div class="field"><label for="b-phone">Mobile</label><input id="b-phone" type="tel" required autocomplete="tel"></div>
-            <div class="field full"><label for="b-email">Email</label><input id="b-email" type="email" required autocomplete="email"></div>
-            <div class="field full"><label for="b-msg">Anything we should know? <span class="hint">(optional)</span></label><textarea id="b-msg" rows="3" style="min-height:80px" placeholder="Reason for your trip, arrival time, cot needed..."></textarea></div>
-            <div class="field full"><span class="label">Payment</span><div class="file-drop small">Card details would be taken here by Stripe and only charged once we confirm. <strong>Demo: no payment is taken.</strong></div></div>
+            <div class="field"><label for="b-name">First name</label><input id="b-name" type="text" required autocomplete="given-name"></div>
+            <div class="field"><label for="b-last">Last name</label><input id="b-last" type="text" required autocomplete="family-name"></div>
+            <div class="field full"><label for="b-email">Email</label><input id="b-email" type="email" required autocomplete="email" inputmode="email"></div>
+            <div class="field"><label for="b-phone">Mobile</label><input id="b-phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+            <div class="field"><label for="b-arrive">Arriving about</label><select id="b-arrive"><option>3:00 pm</option><option>4:00 pm</option><option selected>5:00 pm</option><option>6:00 pm</option><option>7:00 pm</option><option>After 8:00 pm</option></select></div>
+            <div class="field full"><label for="b-msg">Anything we should know? <span class="hint">(optional)</span></label><textarea id="b-msg" rows="3" style="min-height:80px" placeholder="Reason for your trip, a cot, a late arrival..."></textarea></div>
+            <div class="field full"><label class="check-line"><input type="checkbox" id="b-terms" required> I agree to the house rules and cancellation policy <span class="tbc">to confirm</span></label></div>
           </div>
-          <button class="btn btn-block" type="submit">Send booking request</button>
+          <div class="co-nav"><button class="btn btn-outline" type="button" data-co-back="1">Back</button><button class="btn btn-brass" type="submit">Continue to payment</button></div>
         </form>
-      </div>
-      <div id="book-step-2" class="hidden">
+      </section>
+
+      <section class="co-step hidden" id="co-3" aria-label="Payment">
+        <div class="stripe">
+          <div class="st-demo" role="note">Demo, no payment taken. Use any card number.</div>
+          <div class="st-sum">
+            <div class="st-merchant"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span>777 Property</span></div>
+            <div class="st-k">Request to book</div>
+            <div class="st-amt" id="st-amt">NZ$0.00</div>
+            <div class="st-item" id="st-item"></div>
+          </div>
+          <form class="st-form" id="pay-form" novalidate>
+            <div class="st-field"><label for="st-email">Email</label><input id="st-email" type="email" required autocomplete="email"></div>
+            <div class="st-field"><span class="st-label" id="st-card-l">Card information</span>
+              <div class="st-card" role="group" aria-labelledby="st-card-l">
+                <div class="st-num"><input id="st-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" required aria-label="Card number" maxlength="23">
+                  <span class="st-ico" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 30 20"><rect x=".5" y=".5" width="29" height="19" rx="3" fill="#fff" stroke="#d5d9df"/><rect x="4" y="5" width="7" height="5" rx="1" fill="#d6b46f"/><path d="M4 14h10M17 14h5" stroke="#9aa3ad" stroke-width="1.6"/></svg></span></div>
+                <div class="st-row"><input id="st-exp" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" required aria-label="Expiry date" maxlength="7"><input id="st-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" required aria-label="Security code" maxlength="4"></div>
+              </div>
+            </div>
+            <div class="st-field"><label for="st-name">Name on card</label><input id="st-name" type="text" required autocomplete="cc-name"></div>
+            <div class="st-field"><label for="st-country">Country or region</label><select id="st-country"><option>New Zealand</option><option>Australia</option><option>United Kingdom</option><option>United States</option><option>Other</option></select></div>
+            <p class="st-err" id="st-err" role="alert"></p>
+            <button class="st-pay" type="submit" id="st-pay"><span class="st-pay-t">Authorise NZ$0.00</span><span class="st-spin" aria-hidden="true"></span></button>
+            <p class="st-fine">Your card is authorised now and only charged once we confirm your booking, usually within a few hours. If we can't confirm, the hold is released.</p>
+            <div class="st-foot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure card payments by Stripe in the real site</div>
+          </form>
+          <button class="btn-link st-back" type="button" data-co-back="2">Back to your details</button>
+        </div>
+      </section>
+
+      <section class="co-step hidden" id="co-4" aria-label="Request received">
         <div class="success-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
-        <h3>Request sent</h3>
-        <p>Thanks <span id="c-name"></span>. We'll check the dates and confirm by email. Response time <span class="tbc">to confirm</span>.</p>
+        <h3>Request received</h3>
+        <p>Thanks <span id="c-name"></span>. Your booking reference is <strong id="c-ref"></strong>.</p>
         <table class="breakdown" id="c-table"></table>
-        <p class="form-note">Reference <strong id="c-ref"></strong>. Demo only: no booking was made and no payment was taken.</p>
-        <button class="btn btn-outline btn-block" type="button" data-close>Done</button>
-      </div>
+        <h4 class="mt-2">What happens next</h4>
+        <ol class="next-steps">
+          <li><b>We confirm within a few hours</b><span>One of the family checks the calendar and confirms by email and text. Response time <span class="tbc">to confirm</span></span></li>
+          <li><b>Then your card is charged</b><span>Only once your booking is confirmed.</span></li>
+          <li><b>Check-in details</b><span>The key safe location and code are emailed 2 days before you arrive.</span></li>
+        </ol>
+        <div class="btn-row mt-2"><button class="btn btn-brass" type="button" id="c-ics">Add to calendar</button><button class="btn btn-outline" type="button" data-close>Done</button></div>
+        <p class="form-note mt-2 mb-0">Demo only: no booking was made and no payment was taken. <a href="portal/staff.html">See how the family sees your request</a>.</p>
+      </section>
     </div>
   </div>
 </div>
@@ -201,6 +261,7 @@
 <script src="assets/app.js" defer></script>
 <script src="assets/stay.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/tour.js" defer></script>
 <script type="module">
 import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js";
 const lightbox = new PhotoSwipeLightbox({

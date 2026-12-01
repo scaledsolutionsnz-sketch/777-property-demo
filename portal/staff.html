@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Today | 777 Property staff</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="777 Property">
+<meta property="og:title" content="Today | 777 Property staff">
+<meta property="og:description" content="Sample portal for 777 Property.">
+<meta property="og:image" content="https://777-property-demo.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Barn &amp; Bivvy near Lake Ngaroto, with spring blossom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1f17">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>(function(){var d=document.documentElement;if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("motion");setTimeout(function(){d.classList.add("motion-ready")},3000);}})();</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="app">
+  <aside class="app-side">
+    <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
+    <div class="app-mobile-head"><a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a><a class="out" href="index.html">Sign out</a></div>
+    <h5>Staff</h5>
+    <nav aria-label="Portal"><a href="staff.html" class="active">Today</a><a href="calendar.html">Bookings calendar</a><a href="cleaning.html">Cleaning</a><a href="inspection.html">Inspection</a><a href="property-file.html">Property File</a><a href="owner.html">Owner view</a><a href="tenant.html">Tenant view</a></nav>
+    <div class="side-foot"><span>Property</span><strong>All homes and rentals</strong><a href="../index.html">Back to website</a></div>
+  </aside>
+  <div class="app-col">
+    <div class="app-top"><div class="crumb">Staff / <b>Today</b></div><div class="app-user"><span>Signed in as Mac (staff)</span><a href="index.html">Sign out</a></div></div>
+    <div class="sample-banner"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a></span></div>
+    <main class="app-main" id="top">
+
+<div class="page-title">
+  <div><h1>Today</h1><p id="today-date">Tuesday 1 December 2026</p></div>
+  <div class="btn-row"><a class="btn btn-sm" href="calendar.html">Bookings calendar</a><a class="btn btn-outline btn-sm" href="inspection.html">Start an inspection</a></div>
+</div>
+<div class="pstats six" id="today-stats"></div>
+<div class="cols-main">
+  <div>
+    <div class="card" id="moves">
+      <div class="card-head"><h2>Arrivals and departures</h2><span class="sub">Check-in from 3:00 pm, check-out by 10:00 am</span></div>
+      <div class="card-body flush" id="moves-body"></div>
+    </div>
+    <div class="card" id="cleans">
+      <div class="card-head"><h2>Cleans due</h2><a class="btn-link" href="cleaning.html">All cleans</a></div>
+      <div class="card-body flush" id="cleans-body"></div>
+    </div>
+    <div class="card" id="jobs">
+      <div class="card-head"><h2>Open maintenance</h2><span class="sub">Most urgent first</span></div>
+      <div class="card-body flush" id="jobs-body"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card" id="enquiries">
+      <div class="card-head"><h2>New enquiries</h2><span class="sub" id="enq-count"></span></div>
+      <div class="card-body flush" id="enq-body"></div>
+    </div>
+    <div class="card" id="inbox">
+      <div class="card-head"><h2>Messages</h2><span class="sub" id="msg-count"></span></div>
+      <div class="card-body flush" id="msg-body"></div>
+      <div class="card-body small muted" style="border-top:1px solid var(--line)">Airbnb guests keep messaging in the Airbnb app. Direct guests, owners and tenants message here.</div>
+    </div>
+    <div class="card" id="insp">
+      <div class="card-head"><h2>Inspections due this month</h2><a class="btn-link" href="property-file.html">Property Files</a></div>
+      <div class="card-body flush" id="insp-body"></div>
+    </div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/listings.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/portal.js" defer></script>
+<script src="../assets/staff.js" defer></script>
+<script src="../assets/tour.js" defer></script>
+</body>
+</html>

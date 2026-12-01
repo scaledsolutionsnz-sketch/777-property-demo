@@ -70,11 +70,12 @@
   // ---------- Linked units (The Bunkers rule) ----------
   var info = U.blocked(l.id);
   if (l.group) {
-    var group = Object.keys(L).filter(function (k) { return L[k].group === l.group; }).map(function (k) { return L[k]; });
-    var names = group.map(function (g) { return g.id === l.id ? "<strong>" + U.esc(g.name) + "</strong>" : '<a href="stay.html?id=' + g.id + '">' + U.esc(g.name) + "</a>"; });
-    var why = l.id === "the-bunkers" ? "The Bunkers is Bunker 1 and Bunker 2 booked together." : U.esc(l.name) + " is also part of The Bunkers (Bunker 1 and Bunker 2 booked together).";
-    $("stay-linked").innerHTML = '<div class="linked-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><div><strong>Shared calendar.</strong> ' + why +
-      " A booking on " + names.slice(0, -1).join(", ") + " or " + names[names.length - 1] + " blocks the same nights on all three, so the same night can't be booked twice.</div></div>";
+    var lk = function (k) { return '<a href="stay.html?id=' + k + '">' + U.esc(L[k].name) + "</a>"; };
+    var other = l.id === "bunker-1" ? "bunker-2" : "bunker-1";
+    var why = l.id === "the-bunkers"
+      ? "The Bunkers is " + lk("bunker-1") + " and " + lk("bunker-2") + " booked together. A booking on The Bunkers blocks both units, and a booking on either unit blocks The Bunkers."
+      : U.esc(l.name) + " is also part of " + lk("the-bunkers") + " (Bunker 1 and Bunker 2 booked together). A booking here blocks The Bunkers, and a booking on The Bunkers blocks " + U.esc(l.name) + ". " + lk(other) + " is a separate unit, so its bookings don't affect " + U.esc(l.name) + ".";
+    $("stay-linked").innerHTML = '<div class="linked-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><div><strong>Shared calendar.</strong> ' + why + " The same night can't be booked twice.</div></div>";
   }
   var legend = '<span><i class="l-free"></i>Available</span><span><i class="l-booked"></i>Booked</span>';
   if (l.group) legend += '<span><i class="l-linked"></i>Booked on a linked unit</span>';
@@ -105,46 +106,145 @@
   });
 
   // ---------- Price box ----------
+  var AIRBNB_FEE = 0.14; // Airbnb guest service fee, an estimate
   function nights() { return ci && co ? U.nights(ci, co) : 0; }
-  function rows() {
+  function price() {
     var n = nights(), sub = n * l.price, total = sub + l.cleaning;
-    return "<tr><td>" + U.money(l.price) + " x " + n + " nights</td><td>" + U.money(sub) + "</td></tr>" +
+    return { n: n, sub: sub, total: total, gst: Math.round(total * 3 / 23 * 100) / 100, save: Math.round(total * AIRBNB_FEE) };
+  }
+  function rows(withGst) {
+    var p = price();
+    return "<tr><td>" + U.money(l.price) + " x " + plural(p.n, "night") + "</td><td>" + U.money(p.sub) + "</td></tr>" +
       "<tr><td>Cleaning fee</td><td>" + U.money(l.cleaning) + "</td></tr>" +
-      '<tr class="total"><td>Total (incl. GST)</td><td>' + U.money(total) + "</td></tr>";
+      "<tr><td>Booking fee</td><td>None</td></tr>" +
+      '<tr class="total"><td>Total (NZD, incl. GST)</td><td>' + U.money(p.total) + "</td></tr>" +
+      (withGst !== false ? '<tr class="sub"><td>Includes GST of</td><td>' + U.money(p.gst) + "</td></tr>" : "");
+  }
+  function saveHtml() {
+    var p = price();
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><strong>You save about ' + U.money(p.save).replace(".00", "") + " compared with booking on Airbnb</strong><span>Estimate, based on Airbnb's guest service fee of about 14%.</span></div>";
   }
   document.body.classList.add("has-mobile-book");
   $("mb-btn").addEventListener("click", function (e) { if (ci && co) { e.preventDefault(); $("req-btn").click(); } });
   function summary() {
     $("v-in").textContent = ci ? U.fmt(ci) : "Add date";
     $("v-out").textContent = co ? U.fmt(co) : "Add date";
-    var bd = $("breakdown"), btn = $("req-btn"), note = $("req-note");
+    var bd = $("breakdown"), btn = $("req-btn"), note = $("req-note"), sv = $("save-line");
     if (ci && co) {
       bd.innerHTML = rows(); bd.classList.remove("hidden"); btn.disabled = false;
+      sv.innerHTML = saveHtml(); sv.classList.remove("hidden");
       note.textContent = "Sample rates. Final pricing to confirm.";
-      $("mb-price").innerHTML = "<strong>" + U.money(nights() * l.price + l.cleaning) + "</strong> total<br>" + nights() + " nights, incl. cleaning";
+      $("mb-price").innerHTML = "<strong>" + U.money(price().total) + "</strong> total<br>" + plural(nights(), "night") + ", incl. cleaning";
       $("mb-btn").textContent = "Request to book";
     } else {
-      bd.classList.add("hidden"); btn.disabled = true;
+      bd.classList.add("hidden"); sv.classList.add("hidden"); btn.disabled = true;
       note.textContent = "Choose your dates on the calendar to see the total.";
       $("mb-price").innerHTML = "<strong>$" + l.price + "</strong> per night<br>Sample rate";
       $("mb-btn").textContent = "Check dates";
     }
   }
 
-  // ---------- Request to book ----------
-  var modal = $("book-modal");
+  // ---------- Checkout: trip, details, payment (demo), done ----------
+  var modal = $("book-modal"), step = 1, ref = "";
+  var cg = $("co-guests");
+  for (var j = 1; j <= l.sleeps; j++) cg.insertAdjacentHTML("beforeend", "<option>" + j + "</option>");
+  function go(n) {
+    step = n;
+    for (var k = 1; k <= 4; k++) $("co-" + k).classList.toggle("hidden", k !== n);
+    document.querySelectorAll("#co-steps li").forEach(function (li, k) { li.classList.toggle("on", k === n - 1); li.classList.toggle("done", k < n - 1); });
+    $("book-title").textContent = n === 4 ? "Request received" : n === 3 ? "Payment" : "Request to book";
+    modal.querySelector(".modal-card").classList.toggle("is-pay", n === 3);
+    modal.scrollTop = 0;
+    var f = $("co-" + n).querySelector("input:not([type=checkbox]), select, button");
+    if (f && n > 1) setTimeout(function () { f.focus({ preventScroll: true }); }, 40);
+  }
+  function paintTrip() {
+    var p = price();
+    $("co-home").textContent = l.name;
+    $("co-dates").textContent = U.fmtDay(ci) + " to " + U.fmtDay(co) + ", " + plural(p.n, "night");
+    $("co-break").innerHTML = rows();
+    $("co-save").innerHTML = saveHtml();
+    $("st-amt").textContent = "NZ" + U.money(p.total);
+    $("st-item").textContent = l.name + ", " + U.fmt(ci) + " to " + U.fmt(co) + ", " + plural(+cg.value, "guest");
+    $("st-pay").querySelector(".st-pay-t").textContent = "Authorise NZ" + U.money(p.total);
+  }
   $("req-btn").addEventListener("click", function () {
-    $("book-step-1").classList.remove("hidden"); $("book-step-2").classList.add("hidden");
-    $("book-summary").innerHTML = "<strong>" + U.esc(l.name) + "</strong><br>" + U.fmtDay(ci) + " to " + U.fmtDay(co) + ", " + plural(nights(), "night") + ", " + plural(+gs.value, "guest");
+    if (!ci || !co) return;
+    cg.value = gs.value;
+    var ph = l.photos[0];
+    $("co-thumb").innerHTML = '<img src="' + ph.src + '" alt="" width="' + ph.w + '" height="' + ph.h + '">';
+    paintTrip(); go(1);
     U.openModal(modal);
   });
+  cg.addEventListener("change", function () { gs.value = cg.value; paintTrip(); });
+  $("co-next-1").addEventListener("click", function () { go(2); });
+  document.querySelectorAll("[data-co-back]").forEach(function (b) { b.addEventListener("click", function () { go(+b.dataset.coBack); }); });
   $("book-form").addEventListener("submit", function (e) {
     e.preventDefault();
+    var t = $("b-terms");
     if (!U.validate(this)) return;
-    $("c-name").textContent = $("b-name").value.trim().split(" ")[0];
-    $("c-table").innerHTML = "<tr><td>Stay</td><td>" + U.esc(l.name) + "</td></tr><tr><td>Dates</td><td>" + U.fmt(ci) + " to " + U.fmt(co) + "</td></tr><tr><td>Guests</td><td>" + gs.value + "</td></tr>" + rows();
-    $("c-ref").textContent = "777-" + String(Date.now()).slice(-6);
-    $("book-step-1").classList.add("hidden"); $("book-step-2").classList.remove("hidden");
+    if (!t.checked) { t.closest("label").classList.add("field-error-text"); t.focus(); return; }
+    $("st-email").value = $("b-email").value.trim();
+    $("st-name").value = ($("b-name").value.trim() + " " + $("b-last").value.trim()).trim();
+    paintTrip(); go(3);
+  });
+  $("book-form").addEventListener("change", function (e) { if (e.target.id === "b-terms") e.target.closest("label").classList.remove("field-error-text"); });
+
+  // Card fields, formatted like Stripe's
+  $("st-num").addEventListener("input", function () {
+    var d = this.value.replace(/\D/g, "").slice(0, 19);
+    this.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+  });
+  $("st-exp").addEventListener("input", function (e) {
+    var d = this.value.replace(/\D/g, "").slice(0, 4);
+    if (d.length === 1 && +d > 1) d = "0" + d;
+    this.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : (d.length === 2 && e.inputType !== "deleteContentBackward" ? d + " / " : d);
+  });
+  $("st-cvc").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 4); });
+  $("pay-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("st-err"), num = $("st-num").value.replace(/\D/g, ""), exp = $("st-exp").value.replace(/\D/g, ""), cvc = $("st-cvc").value;
+    err.textContent = "";
+    ["st-email", "st-num", "st-exp", "st-cvc", "st-name"].forEach(function (id) { $(id).classList.remove("field-error"); });
+    var bad = null;
+    if (!/^\S+@\S+\.\S+$/.test($("st-email").value.trim())) bad = ["st-email", "Enter your email address."];
+    else if (num.length < 12) bad = ["st-num", "Your card number is incomplete."];
+    else if (exp.length !== 4 || +exp.slice(0, 2) < 1 || +exp.slice(0, 2) > 12) bad = ["st-exp", "Your card's expiry date is incomplete."];
+    else if (cvc.length < 3) bad = ["st-cvc", "Your card's security code is incomplete."];
+    else if (!$("st-name").value.trim()) bad = ["st-name", "Enter the name on your card."];
+    if (bad) { $(bad[0]).classList.add("field-error"); err.textContent = bad[1]; $(bad[0]).focus(); return; }
+    var btn = $("st-pay");
+    btn.classList.add("busy"); btn.disabled = true;
+    setTimeout(function () {
+      btn.classList.remove("busy"); btn.disabled = false;
+      done(num.slice(-4));
+    }, 1400);
+  });
+  function done(last4) {
+    var p = price(), first = $("b-name").value.trim();
+    ref = "777-" + String(Date.now()).slice(-6);
+    $("c-name").textContent = first;
+    $("c-ref").textContent = ref;
+    $("c-table").innerHTML = "<tr><td>Stay</td><td>" + U.esc(l.name) + "</td></tr><tr><td>Dates</td><td>" + U.fmt(ci) + " to " + U.fmt(co) + "</td></tr><tr><td>Guests</td><td>" + cg.value + "</td></tr>" + rows(false) +
+      '<tr class="sub"><td>Card</td><td>Ending ' + U.esc(last4) + ", not charged yet</td></tr>";
+    U.keep.set("777req", { ref: ref, id: l.id, home: l.name, inIso: U.iso(ci), outIso: U.iso(co), nights: p.n, guests: +cg.value, name: first + " " + $("b-last").value.trim(), total: p.total, at: Date.now() });
+    go(4);
+  }
+
+  // Add to calendar (.ics file, made on the device)
+  $("c-ics").addEventListener("click", function () {
+    var d = function (x) { return U.iso(x).replace(/-/g, ""); };
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//777 Property//Demo//EN", "BEGIN:VEVENT",
+      "UID:" + ref + "@777property.demo", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+      "DTSTART;VALUE=DATE:" + d(ci), "DTEND;VALUE=DATE:" + d(co),
+      "SUMMARY:Stay at " + l.name + " (requested)", "LOCATION:Te Awamutu\\, Waikato\\, New Zealand",
+      "DESCRIPTION:777 Property booking request " + ref + ". Check-in from 3:00 pm\\, check-out by 10:00 am (times to confirm).",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    var a = document.createElement("a"); a.href = url; a.download = "777-property-" + ref + ".ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    this.textContent = "Added: check your downloads";
   });
 
   summary();

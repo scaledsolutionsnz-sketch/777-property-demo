@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookings calendar | 777 Property staff</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="777 Property">
+<meta property="og:title" content="Bookings calendar | 777 Property staff">
+<meta property="og:description" content="Sample portal for 777 Property.">
+<meta property="og:image" content="https://777-property-demo.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Barn &amp; Bivvy near Lake Ngaroto, with spring blossom">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1f17">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>(function(){var d=document.documentElement;if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){d.classList.add("motion");setTimeout(function(){d.classList.add("motion-ready")},3000);}})();</script>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="app">
+  <aside class="app-side">
+    <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
+    <div class="app-mobile-head"><a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a><a class="out" href="index.html">Sign out</a></div>
+    <h5>Staff</h5>
+    <nav aria-label="Portal"><a href="staff.html">Today</a><a href="calendar.html" class="active">Bookings calendar</a><a href="cleaning.html">Cleaning</a><a href="inspection.html">Inspection</a><a href="property-file.html">Property File</a><a href="owner.html">Owner view</a><a href="tenant.html">Tenant view</a></nav>
+    <div class="side-foot"><span>Property</span><strong>All six family homes</strong><a href="../index.html">Back to website</a></div>
+  </aside>
+  <div class="app-col">
+    <div class="app-top"><div class="crumb">Staff / <b>Bookings calendar</b></div><div class="app-user"><span>Signed in as Mac (staff)</span><a href="index.html">Sign out</a></div></div>
+    <div class="sample-banner"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a></span></div>
+    <main class="app-main" id="top">
+
+<div class="page-title">
+  <div><h1>Bookings calendar</h1><p>Airbnb and direct bookings for all six homes on one calendar. <span class="sync"><i></i>Airbnb calendars synced 4 minutes ago</span></p></div>
+</div>
+<div class="card cal-card" id="cal-wrap">
+  <div class="cal-bar">
+    <div class="cal-nav"><button class="arrow-btn" type="button" id="cal-prev" aria-label="Previous month">&larr;</button><h2 id="cal-month" aria-live="polite">December 2026</h2><button class="arrow-btn" type="button" id="cal-next" aria-label="Next month">&rarr;</button><button class="btn btn-outline btn-sm" type="button" id="cal-today">Today</button></div>
+    <div class="cal-key" aria-label="Key"><span><i class="k airbnb"></i>Airbnb</span><span><i class="k direct"></i>Direct</span><span><i class="k owner"></i>Owner stay</span><span><i class="k maint"></i>Maintenance</span><span><i class="k linked"></i>Blocked by a linked unit</span></div>
+  </div>
+  <div class="cal-stats" id="cal-stats"></div>
+  <div class="tl-scroll" id="tl-scroll" tabindex="0" aria-label="Bookings timeline, scroll sideways for more days"><div class="tl" id="tl"></div></div>
+  <p class="tl-hint">Tap a booking for the details. Scroll sideways for the rest of the month.</p>
+</div>
+
+<div class="cols-2">
+  <div class="card" id="block">
+    <div class="card-head"><h2>Block dates</h2><span class="sub">Try blocking Bunker 1, then look at The Bunkers</span></div>
+    <div class="card-body">
+      <form class="form" id="cb-form" novalidate>
+        <div class="form-grid">
+          <div class="field full"><label for="cb-home">Home</label><select id="cb-home"><option value="panoramic">The Barn & Bivvy</option><option value="townhouse-a">Town-house A</option><option value="townhouse-b">Town-house B</option><option value="bunker-1">Bunker 1</option><option value="bunker-2">Bunker 2</option><option value="the-bunkers">The Bunkers</option></select></div>
+          <div class="field"><label for="cb-from">From</label><input id="cb-from" type="date" required></div>
+          <div class="field"><label for="cb-to">To</label><input id="cb-to" type="date" required></div>
+          <div class="field full"><label for="cb-why">Reason</label><select id="cb-why"><option value="maint">Maintenance</option><option value="owner">Family using it</option></select></div>
+        </div>
+        <div><button class="btn btn-sm" type="submit">Block these dates</button></div>
+        <p class="cal-msg mb-0" id="cb-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>The Bunkers rule</h2></div>
+    <div class="card-body small">
+      <p>The Bunkers is Bunker 1 and Bunker 2 booked together, so it is linked to each of them.</p>
+      <ul class="ticks">
+        <li>A booking on The Bunkers blocks Bunker 1 and Bunker 2.</li>
+        <li>A booking on Bunker 1 or Bunker 2 blocks The Bunkers.</li>
+        <li>Bunker 1 and Bunker 2 are separate units: a booking on one leaves the other available.</li>
+      </ul>
+      <p class="mb-0 mt-1">The same rule runs on the website, the Airbnb calendars and this screen, so a night can't be sold twice.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="bk-title">Booking</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="bk-body"></div>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/listings.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/portal.js" defer></script>
+<script src="../assets/calendar.js" defer></script>
+<script src="../assets/tour.js" defer></script>
+</body>
+</html>
