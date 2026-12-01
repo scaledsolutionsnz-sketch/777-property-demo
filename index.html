@@ -26,6 +26,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 <header class="site-header">
@@ -49,7 +50,7 @@
   <div class="hero-cap" id="hero-cap" aria-hidden="true">The Barn &amp; Bivvy, near Lake Ngaroto</div>
   <div class="hero-content"><div class="wrap">
     <span class="eyebrow">Te Awamutu, Waikato</span>
-    <h1 data-split>It's not just where you stay. It's the life you experience while you're there.</h1>
+    <h1 data-split>It's not just where you stay. It's <em>the life you experience</em> while you're there.</h1>
     <p class="lede">Six family-owned holiday homes in and around Te Awamutu. We also manage holiday homes and long-term rentals for other owners.</p>
     <form class="search-bar" id="hero-search" novalidate>
       <div class="sb-field sb-stay"><label for="hs-stay">Stay</label><select id="hs-stay"><option value="">Any of our six homes</option><option value="panoramic">The Barn & Bivvy</option><option value="townhouse-a">Town-house A</option><option value="townhouse-b">Town-house B</option><option value="bunker-1">Bunker 1</option><option value="bunker-2">Bunker 2</option><option value="the-bunkers">The Bunkers</option></select></div>
@@ -145,30 +146,8 @@
   <div class="wrap">
     <div class="head-row"><div><h2 data-split>Getting around</h2></div><p class="muted" style="max-width:440px;margin:0">Te Awamutu is a good base for the Waikato. Approximate drive times from our homes in town. The Barn &amp; Bivvy is 5 minutes out of town, near Lake Ngaroto.</p></div>
     <div class="map-split">
-      <figure class="map-card" data-reveal><div class="map-pan" id="map-pan" tabindex="0" aria-label="Map, scroll sideways to see more"><svg class="wmap" viewBox="0 0 640 470" role="img" aria-labelledby="wmap-t wmap-d">
-<title id="wmap-t">Map of the Waikato around Te Awamutu</title>
-<desc id="wmap-d">A simple, not-to-scale map with approximate drive times from Te Awamutu: Lake Ngaroto 5 minutes; Mystery Creek and Hamilton Airport 20 minutes; Cambridge, Lake Karapiro and Hamilton 25 minutes; Maungatautari 30 minutes; Hobbiton, Waitomo Caves, Raglan, Kāwhia and Lake Arapuni under an hour; Rotorua and Auckland Airport about an hour and a half.</desc>
-<rect class="land" width="640" height="470"/>
-<path class="sea" d="M38.4,-16.2 L44.8,48.6 L57.6,60.8 L96.0,64.8 L134.4,77.0 L96.0,85.1 L51.2,81.0 L12.8,145.9 L25.6,218.8 L57.6,222.8 L83.2,235.0 L51.2,243.1 L25.6,251.2 L19.2,275.5 L51.2,279.6 L102.4,291.7 L115.2,307.9 L70.4,312.0 L25.6,299.8 L12.8,356.6 L6.4,421.4 L-6.4,486.2 L-51.2,486.2 L-51.2,-16.2 Z"/>
-<path class="coast" d="M38.4,-16.2 L44.8,48.6 L57.6,60.8 L96.0,64.8 L134.4,77.0 L96.0,85.1 L51.2,81.0 L12.8,145.9 L25.6,218.8 L57.6,222.8 L83.2,235.0 L51.2,243.1 L25.6,251.2 L19.2,275.5 L51.2,279.6 L102.4,291.7 L115.2,307.9 L70.4,312.0 L25.6,299.8 L12.8,356.6 L6.4,421.4 L-6.4,486.2"/>
-<text class="sea-lbl" x="18" y="448">Tasman Sea</text>
-<g class="roads"><path d="M319.4,54.3 L353.3,118.3 L348.8,235.0 L273.9,377.6 L207.4,438.4"/><path d="M319.4,54.3 L442.9,133.7 L485.1,167.7 L627.2,226.9"/><path d="M442.9,133.7 L576.6,111.0"/><path d="M319.4,54.3 L204.8,56.7 L58.2,64.8"/><path d="M348.8,235.0 L256.0,226.9 L204.8,218.8 L128.0,267.4 L35.2,280.4"/><path d="M348.8,235.0 L505.6,243.1 L553.6,283.6"/></g>
-<path class="river minor" d="M281.6,470.0 C280.3,454.6 276.0,407.3 273.9,377.6 C271.8,347.9 271.8,318.2 268.8,291.7 C265.8,265.2 254.9,243.1 256.0,218.8 C257.1,194.5 273.1,171.6 275.2,145.9 C277.3,120.2 272.0,91.8 268.8,64.8 C265.6,37.8 258.1,-2.7 256.0,-16.2"/>
-<path class="river" d="M652.8,486.2 C645.3,470.0 624.5,422.8 608.0,389.0 C591.5,355.2 567.5,312.0 553.6,283.6 C539.7,255.2 536.2,238.1 524.8,218.8 C513.4,199.5 498.8,181.9 485.1,167.7 C471.5,153.5 459.8,145.4 442.9,133.7 C426.0,121.9 404.6,110.4 384.0,97.2 C363.4,84.0 338.6,73.2 319.4,54.3 C300.2,35.4 277.2,-4.4 268.8,-16.2"/>
-<ellipse class="lake" cx="481.1" cy="171.7" rx="17" ry="6" transform="rotate(-35 481.1 171.7)"/>
-<ellipse class="lake" cx="555.6" cy="277.6" rx="14" ry="5" transform="rotate(-60 555.6 277.6)"/>
-<ellipse class="lake" cx="326.4" cy="190.4" rx="8" ry="5"/>
-<g class="mtn"><path d="M178.8,232.8 L204.8,204.8 L230.8,232.8"/><text x="204.8" y="252.8" text-anchor="middle">Mt Pirongia</text></g>
-<g class="minor-town"><circle cx="273.9" cy="377.6" r="3.5"/><text x="283.9" y="382.6">Ōtorohanga</text></g>
-<g class="pins"><g class="pin" tabindex="0" aria-label="Lake Ngaroto, 5 min"><title>Lake Ngaroto, 5 min from Te Awamutu</title><circle cx="326.4" cy="190.4" r="6.5"/><text x="314.4" y="184.4" text-anchor="end"><tspan class="n">Lake Ngaroto</tspan><tspan class="t" x="314.4" dy="19">5 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Hamilton, 25 min"><title>Hamilton, 25 min from Te Awamutu</title><circle cx="319.4" cy="54.3" r="6.5"/><text x="331.4" y="58.3" text-anchor="start"><tspan class="n">Hamilton</tspan><tspan class="t" x="331.4" dy="19">25 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Hamilton Airport, 20 min"><title>Hamilton Airport, 20 min from Te Awamutu</title><circle cx="353.3" cy="118.3" r="6.5"/><text x="341.3" y="122.3" text-anchor="end"><tspan class="n">Hamilton Airport</tspan><tspan class="t" x="341.3" dy="19">20 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Mystery Creek, 20 min"><title>Mystery Creek, 20 min from Te Awamutu</title><circle cx="371.2" cy="126.4" r="6.5"/><text x="371.2" y="156.4" text-anchor="middle"><tspan class="n">Mystery Creek</tspan><tspan class="t" x="371.2" dy="19">20 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Cambridge, 25 min"><title>Cambridge, 25 min from Te Awamutu</title><circle cx="442.9" cy="133.7" r="6.5"/><text x="452.9" y="121.69999999999999" text-anchor="start"><tspan class="n">Cambridge</tspan><tspan class="t" x="452.9" dy="19">25 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Lake Karapiro, 25 min"><title>Lake Karapiro, 25 min from Te Awamutu</title><circle cx="485.1" cy="167.7" r="6.5"/><text x="497.1" y="163.7" text-anchor="start"><tspan class="n">Lake Karapiro</tspan><tspan class="t" x="497.1" dy="19">25 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Maungatautari, 30 min"><title>Maungatautari, 30 min from Te Awamutu</title><circle cx="505.6" cy="243.1" r="6.5"/><text x="505.6" y="209.1" text-anchor="middle"><tspan class="n">Maungatautari</tspan><tspan class="t" x="505.6" dy="19">30 min</tspan></text></g><g class="pin" tabindex="0" aria-label="Hobbiton, Under 1 hr"><title>Hobbiton, Under 1 hr from Te Awamutu</title><circle cx="576.6" cy="111.0" r="6.5"/><text x="570.6" y="95.0" text-anchor="middle"><tspan class="n">Hobbiton</tspan><tspan class="t" x="570.6" dy="19">Under 1 hr</tspan></text></g><g class="pin" tabindex="0" aria-label="Lake Arapuni, Under 1 hr"><title>Lake Arapuni, Under 1 hr from Te Awamutu</title><circle cx="553.6" cy="283.6" r="6.5"/><text x="541.6" y="301.6" text-anchor="end"><tspan class="n">Lake Arapuni</tspan><tspan class="t" x="541.6" dy="19">Under 1 hr</tspan></text></g><g class="pin" tabindex="0" aria-label="Waitomo Caves, Under 1 hr"><title>Waitomo Caves, Under 1 hr from Te Awamutu</title><circle cx="207.4" cy="438.4" r="6.5"/><text x="219.4" y="442.4" text-anchor="start"><tspan class="n">Waitomo Caves</tspan><tspan class="t" x="219.4" dy="19">Under 1 hr</tspan></text></g><g class="pin" tabindex="0" aria-label="Raglan, Under 1 hr"><title>Raglan, Under 1 hr from Te Awamutu</title><circle cx="58.2" cy="64.8" r="6.5"/><text x="62.2" y="92.8" text-anchor="start"><tspan class="n">Raglan</tspan><tspan class="t" x="62.2" dy="19">Under 1 hr</tspan></text></g><g class="pin" tabindex="0" aria-label="Kāwhia, Under 1 hr"><title>Kāwhia, Under 1 hr from Te Awamutu</title><circle cx="35.2" cy="280.4" r="6.5"/><text x="49.2" y="308.4" text-anchor="start"><tspan class="n">Kāwhia</tspan><tspan class="t" x="49.2" dy="19">Under 1 hr</tspan></text></g></g>
-<g class="home-pin"><circle class="halo" cx="348.8" cy="235.0" r="24"/><circle cx="348.8" cy="235.0" r="11"/>
-<path d="M342.8,236.0 L348.8,230.0 L354.8,236.0" class="roof"/>
-<text x="368.8" y="265.0" class="home-lbl"><tspan class="n">Te Awamutu</tspan><tspan class="t" x="368.8" dy="19">Our homes</tspan></text></g>
-<g class="off"><path d="M570,357.2 h52 m-12,-9 l12,9 l-12,9"/><text x="622" y="387.2" text-anchor="end"><tspan class="n">Rotorua</tspan><tspan class="t" x="622" dy="19">About 1.5 hrs</tspan></text></g>
-<g class="off"><path d="M150,64 v-50 m-9,12 l9,-12 l9,12"/><text x="164" y="26"><tspan class="n">Auckland Airport</tspan><tspan class="t" x="164" dy="19">About 1.5 hrs</tspan></text></g>
-<g class="scale-note"><text x="624" y="454" text-anchor="end">Not to scale. Drive times approximate.</text></g>
-</svg></div><figcaption>Not to scale. A simple sketch of the area, drawn for this site.</figcaption></figure>
-      <ol class="drive" data-reveal-group><li><span class="t">5 min</span><span class="p">Lake Ngaroto</span></li><li><span class="t">20 min</span><span class="p">Mystery Creek (Fieldays) and Hamilton Airport</span></li><li><span class="t">25 min</span><span class="p">Cambridge, the Velodrome, Lake Karapiro, Hamilton and the Hamilton NZ Temple</span></li><li><span class="t">30 min</span><span class="p">Maungatautari Sanctuary Mountain</span></li><li><span class="t">Under 1 hour</span><span class="p">Hobbiton, Waitomo Caves, Raglan, Kāwhia Hot Water Beach and Lake Arapuni</span></li><li><span class="t">About 1.5 hours</span><span class="p">Rotorua and Auckland Airport</span></li></ol>
+      <figure class="map-card" data-reveal><div class="area-map" id="area-map" role="region" aria-label="Map of the Waikato around Te Awamutu"><noscript><a class="btn btn-outline" href="https://www.openstreetmap.org/#map=10/-38.01/175.32" target="_blank" rel="noopener">Open the map</a></noscript></div><figcaption>Drive times are approximate. Pick a line in the list to see it on the map.</figcaption></figure>
+      <ol class="drive" data-reveal-group><li data-pins="ngaroto" tabindex="0"><span class="t">5 min</span><span class="p">Lake Ngaroto</span></li><li data-pins="mystery hamair" tabindex="0"><span class="t">20 min</span><span class="p">Mystery Creek (Fieldays) and Hamilton Airport</span></li><li data-pins="cambridge karapiro hamilton" tabindex="0"><span class="t">25 min</span><span class="p">Cambridge, the Velodrome, Lake Karapiro, Hamilton and the Hamilton NZ Temple</span></li><li data-pins="maunga" tabindex="0"><span class="t">30 min</span><span class="p">Maungatautari Sanctuary Mountain</span></li><li data-pins="hobbiton waitomo raglan kawhia arapuni" tabindex="0"><span class="t">Under 1 hour</span><span class="p">Hobbiton, Waitomo Caves, Raglan, Kāwhia Hot Water Beach and Lake Arapuni</span></li><li data-pins="far" tabindex="0"><span class="t">About 1.5 hours</span><span class="p">Rotorua and Auckland Airport</span></li></ol>
     </div>
   </div>
 </section>
@@ -284,6 +263,14 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer-lead">
+      <p class="fl-big">Talk to the <em>family.</em></p>
+      <div class="fl-btns">
+        <a class="pill-out" href="contact.html">Send a message</a>
+        <a class="pill-out" href="portal/index.html">Owner login</a>
+        <a class="pill-out" href="tenants.html">Tenants</a>
+      </div>
+    </div>
     <div class="footer-top">
       <div>
         <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
@@ -338,6 +325,8 @@
 <script src="assets/listings.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="assets/map.js" defer></script>
 <script src="assets/tour.js" defer></script>
 </body>
 </html>

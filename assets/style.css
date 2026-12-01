@@ -1223,3 +1223,44 @@ body.tour-on .hero-content { padding-bottom: 92px; } body.tour-on .site-footer {
 .btn-link { display: inline-flex; align-items: center; min-height: 44px; }
 .search-bar .sb-field input, .search-bar .sb-field select { min-height: 40px; }
 .page-title select, .card-head select { min-height: 44px; }
+
+/* ---- Glasshouse-inspired polish (style only; our own words, colours and photos) ---- */
+.hero h1 em, .footer-lead em { font-style: italic; font-weight: 400; color: var(--brass); }
+.pill-out { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--brass); color: var(--on-ink) !important; font: 600 .9rem/1.2 var(--sans); text-decoration: none; transition: background .2s var(--ease), color .2s var(--ease); }
+.pill-out::after { content: "\2197"; font-size: 1.05em; color: var(--brass); transition: transform .2s var(--ease), color .2s; }
+.pill-out:hover { background: var(--brass); color: var(--ink) !important; }
+.pill-out:hover::after { color: var(--ink); transform: translate(2px, -2px); }
+.footer-lead { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid rgba(243,239,230,.12); }
+.fl-big { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.02em; color: var(--on-ink); margin: 0; }
+.fl-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Real map */
+.area-map { height: 480px; border-radius: 14px; overflow: hidden; background: #e9e4d8; position: relative; z-index: 0; }
+@media (max-width: 960px) { .area-map { height: 400px; } }
+@media (max-width: 560px) { .area-map { height: 340px; } }
+.area-map .leaflet-control-attribution { font-size: 10px; }
+.pt-pin span { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); transition: transform .2s var(--ease), background .2s; }
+.pt-pin:hover span, .pt-pin.on span, .pt-pin:focus span { background: var(--brass); transform: scale(1.35); }
+.pt-pin:focus { outline: none; }
+.pt-home { position: relative; }
+.pt-home .halo { position: absolute; inset: -10px; border-radius: 50%; background: rgba(201,163,91,.3); animation: ptpulse 2.4s ease-out infinite; }
+.pt-home .core { position: absolute; inset: 0; border-radius: 50%; background: var(--brass); color: var(--ink); border: 3px solid var(--ink); display: grid; place-items: center; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
+.pt-home .lbl { position: absolute; left: 48px; top: 2px; white-space: nowrap; background: var(--ink); color: var(--on-ink); border-radius: 10px; padding: 5px 10px; font: 600 .82rem/1.15 var(--sans); box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.pt-home .lbl small { display: block; font-weight: 500; color: var(--brass); font-size: .72rem; }
+@keyframes ptpulse { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pt-home .halo { animation: none; opacity: .5; } }
+.pt-tip { background: var(--ink); color: var(--on-ink); border: 0; border-radius: 10px; font: 500 .82rem/1.3 var(--sans); padding: 6px 10px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.pt-tip b { color: #fff; }
+.leaflet-tooltip-top.pt-tip::before { border-top-color: var(--ink); }
+.drive li[data-pins] { cursor: pointer; transition: background .2s; }
+.drive li[data-pins]:hover, .drive li.is-on { background: rgba(201,163,91,.12); }
+.drive li.is-on::before { background: var(--brass); border-color: var(--brass); }
+.drive li:focus-visible { outline: 2px solid var(--brass); outline-offset: -2px; }
+
+/* No overlapping notifications: on the home page the tour card sits top right under the menu (clear of the search bar), the hero caption steps aside and the book-direct card never sits on the tour card. */
+@media (min-width: 1001px) {
+  body.tour-home.search-in-view .tour-card, body.tour-home.search-in-view .tour-launch { left: auto; right: 18px; bottom: auto; top: 96px; }
+}
+body.tour-on .hero-cap, body:has(.promo.show) .hero-cap { opacity: 0; transition: opacity .2s; }
+@media (max-width: 1000px) { body.tour-home.search-in-view .tour-card, body.tour-home.search-in-view .tour-launch { display: none; } }
+@media (max-width: 560px) { body:has(.promo.show) .tour-card { bottom: 86px; } }

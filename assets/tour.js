@@ -72,6 +72,12 @@
   }
 
   var isHome = location.pathname === "/" || location.pathname === "/index.html";
+  if (isHome) {
+    document.body.classList.add("tour-home");
+    // On phones the card would sit on top of the search bar, so it waits until the search bar has scrolled away.
+    var sb = document.getElementById("hero-search");
+    if (sb && "IntersectionObserver" in window) new IntersectionObserver(function (e) { document.body.classList.toggle("search-in-view", e[0].isIntersecting); }, { threshold: 0.01 }).observe(sb);
+  }
   var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
   var fresh = nav.type === "reload" || !document.referrer || document.referrer.indexOf(location.host) < 0;
   if (st.on && !(isHome && fresh)) panel();
