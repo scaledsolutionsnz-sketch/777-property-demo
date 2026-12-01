@@ -27,7 +27,8 @@
   $("stay-about").innerHTML = "<h2>About this home</h2>" + l.about.map(function (p) { return "<p>" + U.esc(p) + "</p>"; }).join("") +
     '<p class="small muted">On Airbnb as: ' + U.esc(l.airbnbTitle) + (l.workingName ? '. "' + U.esc(l.name) + '" is a working name, <span class="tbc">to confirm</span>' : "") + "</p>";
   $("airbnb-link").href = l.airbnb;
-  $("rate").textContent = "$" + l.price;
+  var rateTxt = l.price % 1 ? U.money(l.price) : "$" + l.price;
+  $("rate").textContent = rateTxt;
   $("min-nights").textContent = l.minNights;
   var gs = $("guests"), qg = parseInt(params.get("guests"), 10) || 2;
   for (var i = 1; i <= l.sleeps; i++) gs.insertAdjacentHTML("beforeend", "<option" + (i === Math.min(qg, l.sleeps) ? " selected" : "") + ">" + i + "</option>");
@@ -106,23 +107,21 @@
   });
 
   // ---------- Price box ----------
-  var AIRBNB_FEE = 0.14; // Airbnb guest service fee, an estimate
   function nights() { return ci && co ? U.nights(ci, co) : 0; }
   function price() {
-    var n = nights(), sub = n * l.price, total = sub + l.cleaning;
-    return { n: n, sub: sub, total: total, gst: Math.round(total * 3 / 23 * 100) / 100, save: Math.round(total * AIRBNB_FEE) };
+    var n = nights(), sub = n * l.price, net = sub + l.cleaning, gst = Math.round(net * 0.15 * 100) / 100;
+    return { n: n, sub: sub, gst: gst, total: Math.round((net + gst) * 100) / 100 }; // rates are before GST, as on Airbnb
   }
   function rows(withGst) {
     var p = price();
     return "<tr><td>" + U.money(l.price) + " x " + plural(p.n, "night") + "</td><td>" + U.money(p.sub) + "</td></tr>" +
-      "<tr><td>Cleaning fee</td><td>" + U.money(l.cleaning) + "</td></tr>" +
+      (l.cleaning ? "<tr><td>Cleaning fee</td><td>" + U.money(l.cleaning) + "</td></tr>" : "") +
+      "<tr><td>GST (15%)</td><td>" + U.money(p.gst) + "</td></tr>" +
       "<tr><td>Booking fee</td><td>None</td></tr>" +
-      '<tr class="total"><td>Total (NZD, incl. GST)</td><td>' + U.money(p.total) + "</td></tr>" +
-      (withGst !== false ? '<tr class="sub"><td>Includes GST of</td><td>' + U.money(p.gst) + "</td></tr>" : "");
+      '<tr class="total"><td>Total (NZD, incl. GST)</td><td>' + U.money(p.total) + "</td></tr>";
   }
   function saveHtml() {
-    var p = price();
-    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><strong>You save about ' + U.money(p.save).replace(".00", "") + " compared with booking on Airbnb</strong><span>Estimate, based on Airbnb's guest service fee of about 14%.</span></div>";
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><strong>Booked direct with the family</strong><span>No booking site in between. You deal with us from start to finish.</span></div>';
   }
   document.body.classList.add("has-mobile-book");
   $("mb-btn").addEventListener("click", function (e) { if (ci && co) { e.preventDefault(); $("req-btn").click(); } });
@@ -133,13 +132,13 @@
     if (ci && co) {
       bd.innerHTML = rows(); bd.classList.remove("hidden"); btn.disabled = false;
       sv.innerHTML = saveHtml(); sv.classList.remove("hidden");
-      note.textContent = "Sample rates. Final pricing to confirm.";
-      $("mb-price").innerHTML = "<strong>" + U.money(price().total) + "</strong> total<br>" + plural(nights(), "night") + ", incl. cleaning";
+      note.textContent = "Rates as on Airbnb, plus GST.";
+      $("mb-price").innerHTML = "<strong>" + U.money(price().total) + "</strong> total<br>" + plural(nights(), "night") + ", incl. GST";
       $("mb-btn").textContent = "Request to book";
     } else {
       bd.classList.add("hidden"); sv.classList.add("hidden"); btn.disabled = true;
       note.textContent = "Choose your dates on the calendar to see the total.";
-      $("mb-price").innerHTML = "<strong>$" + l.price + "</strong> per night<br>Sample rate";
+      $("mb-price").innerHTML = "<strong>" + rateTxt + "</strong> per night<br>Plus GST";
       $("mb-btn").textContent = "Check dates";
     }
   }

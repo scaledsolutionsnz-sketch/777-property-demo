@@ -138,8 +138,8 @@
       row(b[2] === "maint" ? "Reason" : b[2] === "owner" ? "Who" : "Guest", U.esc(b[3])) +
       row("Dates", U.fmtDay(a) + " to " + U.fmtDay(z)) + row("Nights", n);
     if (b[2] === "airbnb" || b[2] === "direct") {
-      h += row("Guests", b[4]) + row(U.money(l.price) + " x " + plural(n, "night"), U.money(n * l.price)) + row("Cleaning fee", U.money(l.cleaning)) +
-        '<tr class="total"><td>Booking total</td><td>' + U.money(totalOf(l, b)) + "</td></tr>";
+      h += row("Guests", b[4]) + row(U.money(l.price) + " x " + plural(n, "night"), U.money(n * l.price)) + (l.cleaning ? row("Cleaning fee", U.money(l.cleaning)) : "") +
+        '<tr class="total"><td>Booking total, before GST</td><td>' + U.money(totalOf(l, b)) + "</td></tr>";
       h += "</table><p class=\"small muted\">" + (b[2] === "airbnb" ? "Booked on Airbnb, synced through the Airbnb calendar feed. Guest messages stay in the Airbnb app." : "Booked direct on the 777 website. Paid by card through Stripe, no Airbnb fees.") + "</p>";
     } else h += "</table>";
     if (others.length) h += '<p class="small">' + LINK + " Also blocks " + others.join(" and ") + " on these nights.</p>";
