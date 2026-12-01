@@ -19,7 +19,7 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "Six bedrooms, four bathrooms and big rural views, near Lake Ngaroto.",
   "about": [
-   "A big, comfortable family home with views across Waikato farmland to the hills. There is room for 11 guests across six bedrooms, which suits family reunions, birthdays and groups travelling together.",
+   "A six-bedroom, four-bathroom home with views across farmland to the hills. It sleeps 11, so it works for family reunions, birthdays and larger groups.",
    "Lake Ngaroto and its walking track are close by, and Te Awamutu town centre is a short drive away."
   ],
   "group": null,
@@ -127,8 +127,8 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "A new, beautifully appointed three-bedroom town-house. Sleeps 6.",
   "about": [
-   "A brand new three-bedroom town-house, finished to a high standard and set up for families, work crews and friends travelling together.",
-   "It sits alongside its twin, Town-house B, so larger groups can book both."
+   "A new three-bedroom, one-bathroom town-house in Te Awamutu. It sleeps 6 and suits families and work crews.",
+   "Town-house B next door has the same layout, so groups of up to 12 can book both."
   ],
   "group": null,
   "bookings": [
@@ -230,8 +230,8 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "The twin of Town-house A. Three bedrooms, new build, sleeps 6.",
   "about": [
-   "The second of our two new three-bedroom town-houses, with the same layout and finish as Town-house A.",
-   "Book both for groups of up to 12."
+   "A new three-bedroom, one-bathroom town-house in Te Awamutu, with the same layout as Town-house A. It sleeps 6.",
+   "Groups of up to 12 can book both town-houses."
   ],
   "group": null,
   "bookings": [
@@ -333,8 +333,8 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "Urban meets rustic. A one-bedroom unit for two.",
   "about": [
-   "\"Urban meets Rustic\": a one-bedroom unit for couples and solo travellers.",
-   "Bunker 1 sits next to Bunker 2. Together they can be booked as The Bunkers for groups of up to 6."
+   "A one-bedroom, one-bathroom unit for up to 2 guests.",
+   "Bunker 1 is next to Bunker 2. Both can be booked together as The Bunkers for up to 6 guests."
   ],
   "group": "bunkers",
   "bookings": [
@@ -433,8 +433,8 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "Urban meets rustic. Two bedrooms, sleeps 4.",
   "about": [
-   "\"Urban meets Rustic\": a two-bedroom unit for small families or two couples.",
-   "Bunker 2 sits next to Bunker 1. Together they can be booked as The Bunkers for groups of up to 6."
+   "A two-bedroom, one-bathroom unit for up to 4 guests.",
+   "Bunker 2 is next to Bunker 1. Both can be booked together as The Bunkers for up to 6 guests."
   ],
   "group": "bunkers",
   "bookings": [
@@ -533,8 +533,8 @@ window.LISTINGS = {
   "minNights": 2,
   "summary": "Bunker 1 and Bunker 2 booked together. Three bedrooms, two bathrooms, sleeps 6.",
   "about": [
-   "The Bunkers is Bunker 1 and Bunker 2 booked together as one stay. You get both units: three bedrooms and two bathrooms for up to 6 guests.",
-   "Good for two couples, or a family who want a bit of space from each other."
+   "The Bunkers is Bunker 1 and Bunker 2 booked as one stay: three bedrooms and two bathrooms for up to 6 guests.",
+   "Useful for two couples or a family travelling together."
   ],
   "group": "bunkers",
   "bookings": [

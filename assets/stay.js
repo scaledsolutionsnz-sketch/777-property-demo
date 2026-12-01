@@ -38,8 +38,8 @@
     var group = Object.keys(L).filter(function (k) { return L[k].group === l.group; }).map(function (k) { return L[k]; });
     var names = group.map(function (g) { return g.id === l.id ? "<strong>" + U.esc(g.name) + "</strong>" : '<a href="stay.html?id=' + g.id + '">' + U.esc(g.name) + "</a>"; });
     var why = l.id === "the-bunkers" ? "The Bunkers is Bunker 1 and Bunker 2 booked together." : U.esc(l.name) + " is also part of The Bunkers (Bunker 1 and Bunker 2 booked together).";
-    $("stay-linked").innerHTML = '<div class="linked-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><div><strong>One calendar for three listings.</strong> ' + why +
-      " A booking on " + names.slice(0, -1).join(", ") + " or " + names[names.length - 1] + " blocks the same nights on all three, so they can never be double-booked.</div></div>";
+    $("stay-linked").innerHTML = '<div class="linked-note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg><div><strong>Shared calendar.</strong> ' + why +
+      " A booking on " + names.slice(0, -1).join(", ") + " or " + names[names.length - 1] + " blocks the same nights on all three, so the same night can't be booked twice.</div></div>";
   }
   var legend = '<span><i class="l-free"></i>Available</span><span><i class="l-booked"></i>Booked</span>';
   if (l.group) legend += '<span><i class="l-linked"></i>Booked on a linked unit</span>';

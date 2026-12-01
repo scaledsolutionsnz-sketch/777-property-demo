@@ -24,7 +24,7 @@
   <div class="pill">
     <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
-      <a class="nav-link" href="stays.html" aria-current="page">Stays</a><a class="nav-link" href="list-your-home.html">List your home</a><a class="nav-link" href="long-term.html">Property management</a><a class="nav-link" href="tenants.html">Tenants</a><a class="nav-link" href="our-story.html">Our story</a><a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="stays.html" aria-current="page">Stays</a><a class="nav-link" href="list-your-home.html">Holiday home management</a><a class="nav-link" href="long-term.html">Property management</a><a class="nav-link" href="tenants.html">Tenants</a><a class="nav-link" href="our-story.html">Our story</a><a class="nav-link" href="contact.html">Contact</a>
       <a class="nav-link nav-mobile-only" href="portal/index.html">Owner and tenant login</a>
     </nav>
     <div class="header-actions">
@@ -56,14 +56,14 @@
 
         <div class="stay-block" id="availability">
           <h2>Availability</h2>
-          <p class="muted">Pick your check-in date, then your check-out date. Greyed nights are taken.</p>
+          <p class="muted">Choose a check-in date, then a check-out date. Grey nights are booked.</p>
           <div class="cal-host"><input type="hidden" id="avail-input"></div>
           <div class="cal-legend" id="cal-legend"></div>
           <div class="cal-actions"><div class="cal-msg" id="cal-msg" role="status"></div><button class="btn-link" type="button" id="cal-clear">Clear dates</button></div>
         </div>
 
         <div class="stay-block">
-          <h2>What's here</h2>
+          <h2>Amenities</h2>
           <ul class="amenities">
             <li>Wifi</li><li>Full kitchen</li><li>Free parking on site</li><li>Washing machine</li>
             <li>Heating</li><li>Linen and towels</li><li>Self check-in</li><li>Outdoor area</li>
@@ -72,7 +72,7 @@
         </div>
 
         <div class="stay-block">
-          <h2>Good to know</h2>
+          <h2>Check-in and house rules</h2>
           <dl class="dl">
             <dt>Check-in</dt><dd>From 3:00 pm <span class="tbc">to confirm</span></dd>
             <dt>Check-out</dt><dd>By 10:00 am <span class="tbc">to confirm</span></dd>
@@ -84,7 +84,7 @@
 
         <div class="stay-block">
           <h2>Also on Airbnb</h2>
-          <p>This home is also listed on Airbnb, where you can read guest reviews. Book here and you deal with our family the whole way through, without the Airbnb service fee.</p>
+          <p>This home is also listed on Airbnb, where you can read guest reviews. Booking here avoids the Airbnb service fee.</p>
           <a class="btn btn-outline" id="airbnb-link" href="#" target="_blank" rel="noopener">View on Airbnb</a>
         </div>
       </div>
@@ -100,7 +100,7 @@
         <table class="breakdown hidden" id="breakdown"></table>
         <button class="btn btn-brass btn-block mt-2" id="req-btn" type="button" disabled>Request to book</button>
         <p class="form-note mt-1 mb-0" id="req-note">Choose your dates on the calendar to see the total.</p>
-        <p class="form-note mt-1 mb-0">You won't be charged yet. We confirm every request by hand first, so nothing is ever double-booked.</p>
+        <p class="form-note mt-1 mb-0">Nothing is charged until we confirm. We check each request ourselves so a night can't be booked twice.</p>
       </aside>
     </div>
   </div>
@@ -131,7 +131,7 @@
       <div id="book-step-2" class="hidden">
         <div class="success-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
         <h3>Request sent</h3>
-        <p>Thanks <span id="c-name"></span>. We've got your request and one of the family will confirm it shortly. Confirmation time <span class="tbc">to confirm</span>.</p>
+        <p>Thanks <span id="c-name"></span>. We'll check the dates and confirm by email. Response time <span class="tbc">to confirm</span>.</p>
         <table class="breakdown" id="c-table"></table>
         <p class="form-note">Reference <strong id="c-ref"></strong>. Demo only: no booking was made and no payment was taken.</p>
         <button class="btn btn-outline btn-block" type="button" data-close>Done</button>
@@ -146,12 +146,12 @@
     <div class="footer-top">
       <div>
         <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
-        <p class="footer-tag">It's not just where you stay. It's the <em>life you experience</em> while you're there.</p>
+        <p class="footer-tag">It's not just where you stay. It's the life you experience while you're there.</p>
       </div>
       <div>
         <h5>Stay</h5>
         <ul>
-          <li><a href="stays.html">All six homes</a></li>
+          <li><a href="stays.html">All holiday homes</a></li>
           <li><a href="stay.html?id=panoramic">Panoramic Views House</a></li>
           <li><a href="stay.html?id=the-bunkers">The Bunkers</a></li>
           <li><a href="stay.html?id=townhouse-a">The town-houses</a></li>
@@ -160,7 +160,7 @@
       <div>
         <h5>Owners and tenants</h5>
         <ul>
-          <li><a href="list-your-home.html">List your holiday home</a></li>
+          <li><a href="list-your-home.html">Holiday home management</a></li>
           <li><a href="long-term.html">Property management</a></li>
           <li><a href="tenants.html">Tenants</a></li>
           <li><a href="portal/index.html">Portal login</a></li>
