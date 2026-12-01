@@ -25,13 +25,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,401,500,501,600&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I report a repair?", "acceptedAnswer": {"@type": "Answer", "text": "Log in to the tenant portal, choose a category, add a description and a photo, and say how urgent it is. You can follow it through until it's done."}}, {"@type": "Question", "name": "What counts as urgent?", "acceptedAnswer": {"@type": "Answer", "text": "Anything that puts people or the property at risk, like a burst pipe or flooding, no power, no hot water, a gas smell, or a broken lock or window. Call our team straight away. If there's fire or danger to life, call 111 first."}}, {"@type": "Question", "name": "How much notice do I get before an inspection?", "acceptedAnswer": {"@type": "Answer", "text": "At least 48 hours' written notice. Inspections happen every 3 months, and the date shows in your tenant portal."}}, {"@type": "Question", "name": "Where are my tenancy documents?", "acceptedAnswer": {"@type": "Answer", "text": "In your tenant portal: your signed tenancy agreement, bond lodgement and inspection reports."}}, {"@type": "Question", "name": "How do I apply for one of your rentals?", "acceptedAnswer": {"@type": "Answer", "text": "See the homes on our rentals page and request a viewing. If the home suits you, we'll send an application."}}, {"@type": "Question", "name": "How do I pay rent?", "acceptedAnswer": {"@type": "Answer", "text": "Rent payment details are in your tenancy agreement. Payment method to confirm."}}]}</script>
 </head>
 <body>
 <header class="site-header">
   <div class="pill">
     <a class="logo " href="index.html" aria-label="777 Property, home"><svg viewBox="0 0 56 44" fill="none" aria-hidden="true"><path class="roof" d="M3 18 L28 4 L53 18" stroke="#c9a35b" stroke-width="2.6"/><g stroke="currentColor" stroke-width="3.4" stroke-linecap="square"><path d="M9 23H17L11.5 40"/><path d="M24 23H32L26.5 40"/><path d="M39 23H47L41.5 40"/></g></svg><span class="logo-word">Property</span></a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
-      <a class="nav-link" href="stays.html">Stays</a><a class="nav-link" href="list-your-home.html">Holiday home management</a><a class="nav-link" href="long-term.html">Property management</a><a class="nav-link" href="tenants.html" aria-current="page">Tenants</a><a class="nav-link" href="our-story.html">Our story</a><a class="nav-link" href="contact.html">Contact</a>
+      <a class="nav-link" href="stays.html">Stays</a><a class="nav-link" href="list-your-home.html">Holiday home management</a><a class="nav-link" href="long-term.html">Property management</a><a class="nav-link" href="tenants.html" aria-current="page">Tenants</a><a class="nav-link" href="rentals.html">Rentals</a><a class="nav-link" href="our-story.html">Our story</a><a class="nav-link" href="contact.html">Contact</a>
       <a class="nav-link nav-mobile-only" href="portal/index.html">Owner and tenant login</a>
     </nav>
     <div class="header-actions">
@@ -50,7 +51,7 @@
     
     <h1 data-split>Information for tenants</h1>
     <p class="lede">How to log maintenance, what to do in an emergency, and where to find your tenancy documents.</p>
-    <div class="btn-row mt-2"><a class="btn btn-brass" href="portal/tenant.html">Tenant login</a><a class="btn btn-ghost" href="#maintenance">Maintenance requests</a></div>
+    <div class="btn-row mt-2"><a class="btn btn-brass" href="portal/tenant.html">Tenant login</a><a class="btn btn-ghost" href="#maintenance">Maintenance requests</a><a class="btn btn-ghost" href="rentals.html">Rentals available</a></div>
   </div></div>
 </section>
 
@@ -87,6 +88,20 @@
   </div>
 </section>
 
+<section class="section s-paper">
+  <div class="wrap feature-split" style="align-items:start">
+    <div><h2 data-split>Questions tenants ask</h2><p class="muted">Looking for a place? See our <a href="rentals.html">rentals available now</a>.</p></div>
+    <div class="faq">
+      <details><summary>How do I report a repair?</summary><p>Log in to the tenant portal, choose a category, add a description and a photo, and say how urgent it is. You can follow it through until it's done.</p></details>
+      <details><summary>What counts as urgent?</summary><p>Anything that puts people or the property at risk, like a burst pipe or flooding, no power, no hot water, a gas smell, or a broken lock or window. Call our team straight away. If there's fire or danger to life, call 111 first.</p></details>
+      <details><summary>How much notice do I get before an inspection?</summary><p>At least 48 hours' written notice. Inspections happen every 3 months, and the date shows in your tenant portal.</p></details>
+      <details><summary>Where are my tenancy documents?</summary><p>In your tenant portal: your signed tenancy agreement, bond lodgement and inspection reports.</p></details>
+      <details><summary>How do I apply for one of your rentals?</summary><p>See the homes on our <a href="rentals.html">rentals page</a> and request a viewing. If the home suits you, we'll send an application.</p></details>
+      <details><summary>How do I pay rent?</summary><p>Rent payment details are in your tenancy agreement. Payment method <span class="tbc">to confirm</span>.</p></details>
+    </div>
+  </div>
+</section>
+
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -118,6 +133,7 @@
           <li><a href="list-your-home.html">Holiday home management</a></li>
           <li><a href="long-term.html">Property management</a></li>
           <li><a href="tenants.html">Tenants</a></li>
+          <li><a href="rentals.html">Rentals available</a></li>
           <li><a href="portal/index.html">Portal login</a></li>
         </ul>
       </div>
@@ -137,13 +153,6 @@
     </div>
   </div>
 </footer>
-<aside class="promo" id="promo" aria-label="Book direct">
-  <button class="x" type="button" aria-label="Dismiss">&times;</button>
-  <div class="p-k">Book direct</div>
-  <h4>Book direct with the family</h4>
-  <p>The same six homes as on Airbnb, booked directly with us.</p>
-  <a class="btn btn-brass btn-sm" href="stays.html">View homes</a>
-</aside>
 <script src="assets/app.js" defer></script>
 <script src="assets/motion.js" defer></script>
 <script src="assets/tour.js" defer></script>
