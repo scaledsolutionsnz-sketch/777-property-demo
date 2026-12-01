@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sign in | 777 Property</title>
+<meta name="description" content="Sign in to the 777 Property owner, landlord and tenant portals.">
+<meta name="theme-color" content="#22402f">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="sample-banner"><div class="wrap-fluid"><span><strong>Sample data, for demonstration.</strong> Pick a portal below to look around.</span><span><a href="../index.html">Back to website</a></span></div></div>
+<div class="signin">
+  <div class="signin-side" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1400&q=72')">
+    <div>
+      <a class="wordmark" href="../index.html" style="color:#fff">777 Property</a>
+      <h2 class="mt-1">Your property, your bookings and your paperwork, in one place.</h2>
+    </div>
+  </div>
+  <div class="signin-main">
+    <h1 style="font-size:1.8rem">Sign in</h1>
+    <p class="muted">Owners, landlords and tenants use the same login.</p>
+    <form class="form" id="signin-form" novalidate>
+      <div class="field"><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-block" type="submit">Sign in</button>
+      <p class="form-note mb-0" id="si-msg">Or we can email you a sign-in link instead.</p>
+    </form>
+    <div class="or-rule">Demo: view a sample portal</div>
+    <a class="choice" href="owner.html"><strong>Owner</strong><span>Holiday home owner: bookings, block dates, monthly statement</span></a>
+    <a class="choice" href="property-file.html"><strong>Landlord / Property File</strong><span>Inspections, tenancy agreement and documents for a rental</span></a>
+    <a class="choice" href="tenant.html"><strong>Tenant</strong><span>Your tenancy, inspection notices and maintenance requests</span></a>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script>
+document.getElementById("signin-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("si-msg").innerHTML = "<strong>This is a demo, so there are no real accounts.</strong> Choose one of the sample portals below.";
+});
+</script>
+</body>
+</html>

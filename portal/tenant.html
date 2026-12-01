@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tenant portal | 777 Property</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta name="theme-color" content="#22402f">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="sample-banner"><div class="wrap-fluid"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a> &nbsp;|&nbsp; <a href="../index.html">Back to website</a></span></div></div>
+<div class="app-bar"><div class="wrap-fluid">
+  <a class="wordmark" href="index.html">777 Property <span>Tenant portal</span></a>
+  <div class="app-user"><span class="who">Signed in as Jess Walker</span><a href="index.html">Sign out</a></div>
+</div></div>
+<div class="app">
+  <aside class="app-side">
+    <h5>Tenant portal</h5>
+    <nav aria-label="Portal"><a href="#top" class="active">Home</a><a href="#inspection">Inspections</a><a href="#maintenance">Maintenance</a><a href="#requests">My requests</a><a href="#documents">Documents</a></nav>
+    <div class="prop-select">Property<br><strong style="color:var(--ink)">12 Sample Street</strong></div>
+  </aside>
+  <main class="app-main" id="top">
+
+<div class="page-title">
+  <div><h1>Kia ora, Jess</h1><p>12 Sample Street, Te Awamutu 3800</p></div>
+  <div class="btn-row"><a class="btn btn-sm" href="#maintenance">Log a maintenance request</a></div>
+</div>
+
+<div class="cols-main">
+  <div class="card">
+    <div class="card-head"><h2>My tenancy</h2></div>
+    <div class="card-body">
+      <dl class="dl">
+        <dt>Address</dt><dd>12 Sample Street, Te Awamutu 3800</dd>
+        <dt>Tenants</dt><dd>Jess Walker, Tom Walker</dd>
+        <dt>Term</dt><dd>Fixed term, 22 Jan 2026 to 21 Jan 2027</dd>
+        <dt>Rent</dt><dd>$560 per week, due each Thursday</dd>
+        <dt>Bond</dt><dd>$2,240.00, lodged 23 Jan 2026</dd>
+        <dt>Property manager</dt><dd>Mac, 777 Property</dd>
+      </dl>
+      <div class="btn-row mt-2"><button class="btn btn-outline btn-sm" type="button" data-doc="agreement" data-title="Tenancy agreement: J &amp; T Walker">View signed agreement</button></div>
+    </div>
+  </div>
+  <div class="card" id="inspection">
+    <div class="card-head"><h2>Inspection notice</h2><span class="status warn">Upcoming</span></div>
+    <div class="card-body">
+      <div style="font-size:1.15rem;font-weight:650">Thursday 14 January 2027</div>
+      <div class="muted small mb-2">Between 10:00 am and 11:00 am &middot; <span id="t-insp-days">in 44 days</span></div>
+      <p class="small">This is notice of a routine inspection of 12 Sample Street, Te Awamutu 3800. Under the Residential Tenancies Act 1986 we must give you at least 48 hours' notice before a routine inspection. You're welcome to be there, but you don't have to be.</p>
+      <p class="small muted mb-0">Notice wording <span class="tbc">to confirm</span>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" id="maintenance">
+  <div class="card-head"><h2>Log a maintenance request</h2><span class="sub">For emergencies (fire, danger to life) call 111 first</span></div>
+  <div class="card-body" id="mr-form-wrap">
+    <form class="form" id="mr-form" novalidate>
+      <div class="form-grid">
+        <div class="field"><label for="mr-cat">Category</label>
+          <select id="mr-cat" required><option value="">Choose one</option><option>Plumbing and water</option><option>Electrical and lights</option><option>Heating and ventilation</option><option>Appliances</option><option>Doors, windows and locks</option><option>Roof and gutters</option><option>Outside and garden</option><option>Pests</option><option>Other</option></select>
+        </div>
+        <div class="field"><label for="mr-where">Where in the house?</label><input id="mr-where" type="text" placeholder="Kitchen, bedroom 2, garage..."></div>
+        <div class="field full"><label for="mr-title">What's the problem?</label><input id="mr-title" type="text" required placeholder="Shower is leaking under the tray"></div>
+        <div class="field full"><label for="mr-desc">Tell us more</label><textarea id="mr-desc" rows="4" required placeholder="When did it start? Is it getting worse?"></textarea></div>
+        <div class="field full"><label for="mr-photo">Photos <span class="hint">(a photo helps us send the right tradesperson)</span></label>
+          <div class="file-drop"><input id="mr-photo" type="file" accept="image/*" multiple><div id="mr-previews" class="report-photos mt-1"></div></div>
+        </div>
+        <div class="field full"><span class="label">How urgent is it?</span>
+          <div class="radio-row">
+            <label><input type="radio" name="mr-urg" value="Urgent"> Urgent: no power, water leak or unsafe</label>
+            <label><input type="radio" name="mr-urg" value="Soon" checked> Soon: within a week</label>
+            <label><input type="radio" name="mr-urg" value="Not urgent"> Not urgent</label>
+          </div>
+        </div>
+        <div class="field full"><label style="font-weight:500;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="mr-access" checked style="margin-top:5px;accent-color:var(--green)"> A tradesperson can come in with a key if I'm not home</label></div>
+      </div>
+      <div><button class="btn" type="submit">Send request</button></div>
+    </form>
+  </div>
+  <div class="card-body hidden" id="mr-done">
+    <div class="success-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h3 style="margin-bottom:2px">Request <span id="mr-ref">MR-1047</span> sent</h3>
+    <p class="muted mb-0" id="mr-summary"></p>
+    <ol class="tracker" id="mr-tracker">
+      <li class="done"><b>Submitted</b><span id="mr-when"></span></li>
+      <li class="current"><b>Reviewed by 777</b><span class="tdesc">Usually within 1 working day <span class="tbc">to confirm</span></span></li>
+      <li><b>Tradesperson booked</b><span class="tdesc">We'll tell you the time</span></li>
+      <li><b>Done</b><span class="tdesc">We'll check it's fixed</span></li>
+    </ol>
+    <div class="btn-row mt-2"><button class="btn btn-outline btn-sm" type="button" id="mr-advance">Demo: move to next stage</button><button class="btn-link" type="button" id="mr-another">Log another request</button></div>
+  </div>
+</div>
+
+<div class="cols-2">
+  <div class="card" id="requests">
+    <div class="card-head"><h2>My requests</h2></div>
+    <div class="card-body flush" id="mr-table"><table class="table stack"><thead><tr><th>Ref</th><th>Issue</th><th>Logged</th><th>Status</th></tr></thead><tbody><tr><td data-label="Ref">MR-1046</td><td data-label="Issue">Dripping kitchen tap</td><td data-label="Logged">26 Nov 2026</td><td data-label="Status"><span class="status info">Plumber booked, 3 Dec</span></td></tr><tr><td data-label="Ref">MR-1039</td><td data-label="Issue">Heat pump not heating</td><td data-label="Logged">21 Oct 2026</td><td data-label="Status"><span class="status ok">Done, 30 Oct</span></td></tr><tr><td data-label="Ref">MR-1021</td><td data-label="Issue">Mould on bathroom ceiling</td><td data-label="Logged">14 Apr 2026</td><td data-label="Status"><span class="status ok">Done, 28 Apr</span></td></tr></tbody></table></div>
+  </div>
+  <div class="card" id="documents">
+    <div class="card-head"><h2>My documents</h2></div>
+    <div class="card-body flush"><div class="doc-group"><h3>Your tenancy</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Tenancy agreement (signed)</div><div class="doc-meta">Signed 15 Jan 2026</div></div><button class="btn-link" type="button" data-doc="file" data-title="Tenancy agreement (signed)">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Bond lodgement receipt: $2,240.00</div><div class="doc-meta">23 Jan 2026</div></div><button class="btn-link" type="button" data-doc="file" data-title="Bond lodgement receipt: $2,240.00">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Ingoing inspection report</div><div class="doc-meta">22 Jan 2026</div></div><button class="btn-link" type="button" data-doc="file" data-title="Ingoing inspection report">View</button></div></div><div class="doc-group"><h3>The property</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Healthy homes compliance statement</div><div class="doc-meta">10 Jan 2026</div></div><button class="btn-link" type="button" data-doc="file" data-title="Healthy homes compliance statement">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Smoke alarm check</div><div class="doc-meta">15 Jul 2026</div></div><button class="btn-link" type="button" data-doc="file" data-title="Smoke alarm check">View</button></div></div></div>
+  </div>
+</div>
+
+  </main>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/portal.js"></script>
+</body>
+</html>

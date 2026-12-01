@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Owner portal | 777 Property</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta name="theme-color" content="#22402f">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="sample-banner"><div class="wrap-fluid"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a> &nbsp;|&nbsp; <a href="../index.html">Back to website</a></span></div></div>
+<div class="app-bar"><div class="wrap-fluid">
+  <a class="wordmark" href="index.html">777 Property <span>Owner portal</span></a>
+  <div class="app-user"><span class="who">Signed in as Sarah Mitchell</span><a href="index.html">Sign out</a></div>
+</div></div>
+<div class="app">
+  <aside class="app-side">
+    <h5>Owner portal</h5>
+    <nav aria-label="Portal"><a href="#top" class="active">Overview</a><a href="#bookings">Bookings</a><a href="#block">Block my dates</a><a href="#statement">Statements</a><a href="property-file.html">Property File</a><a href="#messages">Messages</a></nav>
+    <div class="prop-select">Property<br><strong style="color:var(--ink)">Pirongia View Cottage</strong></div>
+  </aside>
+  <main class="app-main" id="top">
+
+<div class="page-title">
+  <div><h1>Kia ora, Sarah</h1><p>Pirongia View Cottage, Te Awamutu. 3 bedrooms, sleeps 6. Managed by 777 Property at 25% commission.</p></div>
+  <div class="btn-row"><a class="btn btn-outline btn-sm" href="#block">Block my dates</a><a class="btn btn-sm" href="#statement">November statement</a></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">Next arrival</div><div class="v">4 Dec</div><div class="d">Emma R., 3 nights</div></div>
+  <div class="stat"><div class="k">Occupancy, Nov</div><div class="v">47%</div><div class="d">14 of 30 nights</div></div>
+  <div class="stat"><div class="k">Booked, Dec</div><div class="v">12 nights</div><div class="d">39% so far, plus 4 owner nights</div></div>
+  <div class="stat"><div class="k">Nov payout</div><div class="v">$1,659.60</div><div class="d">Paying 7 Dec 2026</div></div>
+</div>
+
+<div class="card" id="bookings">
+  <div class="card-head"><h2>Upcoming bookings</h2><span class="sub">All channels, one calendar</span></div>
+  <div class="card-body flush"><table class="table stack"><thead><tr><th>Dates</th><th>Guest</th><th>Channel</th><th class="num">Nights</th><th class="num">Guests</th><th class="num">Booking total</th><th>Status</th></tr></thead><tbody><tr><td data-label="Dates">4 Dec to 7 Dec 2026</td><td data-label="Guest">Emma R.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">3</td><td data-label="Guests" class="num">4</td><td data-label="Booking total" class="num">$645.00</td><td data-label="Status"><span class="status ok">Confirmed</span></td></tr><tr><td data-label="Dates">11 Dec to 13 Dec 2026</td><td data-label="Guest">Hamish T.</td><td data-label="Channel">Direct</td><td data-label="Nights" class="num">2</td><td data-label="Guests" class="num">2</td><td data-label="Booking total" class="num">$430.00</td><td data-label="Status"><span class="status ok">Confirmed</span></td></tr><tr><td data-label="Dates">18 Dec to 22 Dec 2026</td><td data-label="Guest">Priya S.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">4</td><td data-label="Guests" class="num">5</td><td data-label="Booking total" class="num">$980.00</td><td data-label="Status"><span class="status ok">Confirmed</span></td></tr><tr><td data-label="Dates">24 Dec to 28 Dec 2026</td><td data-label="Guest">Owner stay</td><td data-label="Channel">Blocked</td><td data-label="Nights" class="num">4</td><td data-label="Guests" class="num"></td><td data-label="Booking total" class="num"></td><td data-label="Status"><span class="status">Your dates</span></td></tr><tr><td data-label="Dates">29 Dec 2026 to 3 Jan 2027</td><td data-label="Guest">Daniel K.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">5</td><td data-label="Guests" class="num">6</td><td data-label="Booking total" class="num">$1,450.00</td><td data-label="Status"><span class="status ok">Confirmed</span></td></tr><tr><td data-label="Dates">9 Jan to 11 Jan 2027</td><td data-label="Guest">Aroha M.</td><td data-label="Channel">Direct</td><td data-label="Nights" class="num">2</td><td data-label="Guests" class="num">3</td><td data-label="Booking total" class="num">$430.00</td><td data-label="Status"><span class="status warn">Request, confirming</span></td></tr></tbody></table></div>
+</div>
+
+<div class="cols-main">
+  <div class="card" id="block">
+    <div class="card-head"><h2>Block my dates</h2><span class="sub">Blocks come off Airbnb and direct booking straight away</span></div>
+    <div class="card-body">
+      <form class="form" id="block-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="bl-from">From</label><input id="bl-from" type="date" required min="2026-12-01" value="2027-01-23"></div>
+          <div class="field"><label for="bl-to">To</label><input id="bl-to" type="date" required min="2026-12-02" value="2027-01-26"></div>
+          <div class="field"><label for="bl-reason">Reason</label><select id="bl-reason"><option>Owner stay</option><option>Friends or family staying</option><option>Maintenance</option><option>Other</option></select></div>
+          <div class="field"><label for="bl-note">Note <span class="hint">(optional)</span></label><input id="bl-note" type="text" placeholder="Anniversary weekend"></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-sm" type="submit">Block these dates</button></div>
+        <p class="cal-msg mb-0" id="block-msg" role="status"></p>
+      </form>
+    </div>
+    <div class="card-body flush" style="border-top:1px solid var(--line)" id="blocks"><table class="table stack"><thead><tr><th>From</th><th>To</th><th>Reason</th><th>Note</th><th class="num"></th></tr></thead><tbody><tr><td data-label="From">24 Dec 2026</td><td data-label="To">28 Dec 2026</td><td data-label="Reason">Owner stay</td><td data-label="Note">Family Christmas</td><td data-label="" class="num"><span class="status ok">Blocked on all channels</span></td></tr></tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Occupancy</h2><span class="sub">Nights booked</span></div>
+    <div class="card-body"><div style="display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px"><span class="muted">Aug 2026</span><span style="background:var(--stone);height:12px;border-radius:2px;display:block"><span style="display:block;height:12px;width:39%;background:var(--green-2);border-radius:2px"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">39%</span></div><div style="display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px"><span class="muted">Sep 2026</span><span style="background:var(--stone);height:12px;border-radius:2px;display:block"><span style="display:block;height:12px;width:52%;background:var(--green-2);border-radius:2px"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">52%</span></div><div style="display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px"><span class="muted">Oct 2026</span><span style="background:var(--stone);height:12px;border-radius:2px;display:block"><span style="display:block;height:12px;width:61%;background:var(--green-2);border-radius:2px"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">61%</span></div><div style="display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px"><span class="muted">Nov 2026</span><span style="background:var(--stone);height:12px;border-radius:2px;display:block"><span style="display:block;height:12px;width:47%;background:var(--green-2);border-radius:2px"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">47%</span></div><div style="display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.86rem;margin-bottom:8px"><span class="muted">Dec 2026</span><span style="background:var(--stone);height:12px;border-radius:2px;display:block"><span style="display:block;height:12px;width:39%;background:var(--accent);border-radius:2px"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">39%</span></div><p class="small muted mb-0 mt-1">December is guest bookings so far, not counting your owner stay.</p></div>
+  </div>
+</div>
+
+<div class="card" id="statement">
+  <div class="card-head"><h2>Monthly statement: November 2026</h2>
+    <div class="btn-row"><select aria-label="Statement month" id="stmt-month" style="width:auto;padding:6px 10px;font-size:.88rem"><option>November 2026</option><option>October 2026</option><option>September 2026</option></select><button class="btn btn-outline btn-sm" type="button" data-doc="statement">Download PDF</button></div>
+  </div>
+  <div class="card-body flush"><table class="table stack"><thead><tr><th>Stay</th><th>Guest</th><th>Channel</th><th class="num">Nights</th><th class="num">Gross</th><th class="num">Channel fee</th></tr></thead><tbody><tr><td data-label="Stay">3 Nov to 6 Nov</td><td data-label="Guest">Olivia H.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">3</td><td data-label="Gross" class="num">$585.00</td><td data-label="Channel fee" class="num">$17.55</td></tr><tr><td data-label="Stay">7 Nov to 9 Nov</td><td data-label="Guest">Ben &amp; Kate W.</td><td data-label="Channel">Direct</td><td data-label="Nights" class="num">2</td><td data-label="Gross" class="num">$410.00</td><td data-label="Channel fee" class="num">$11.37</td></tr><tr><td data-label="Stay">13 Nov to 16 Nov</td><td data-label="Guest">Rawiri T.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">3</td><td data-label="Gross" class="num">$615.00</td><td data-label="Channel fee" class="num">$18.45</td></tr><tr><td data-label="Stay">20 Nov to 23 Nov</td><td data-label="Guest">Sophie L.</td><td data-label="Channel">Airbnb</td><td data-label="Nights" class="num">3</td><td data-label="Gross" class="num">$645.00</td><td data-label="Channel fee" class="num">$19.35</td></tr><tr><td data-label="Stay">27 Nov to 30 Nov</td><td data-label="Guest">Mark &amp; Jo P.</td><td data-label="Channel">Direct</td><td data-label="Nights" class="num">3</td><td data-label="Gross" class="num">$690.00</td><td data-label="Channel fee" class="num">$18.93</td></tr></tbody><tfoot><tr><td data-label="Bookings">Total, 5 stays</td><td></td><td></td><td class="num" data-label="Nights">14</td><td class="num" data-label="Gross">$2,945.00</td><td class="num" data-label="Fees">$85.65</td></tr></tfoot></table></div>
+  <div class="card-body" style="border-top:1px solid var(--line)">
+    <table class="calc" style="max-width:560px;margin-left:auto">
+      <tr><td>Gross booking revenue</td><td>$2,945.00</td></tr>
+      <tr><td>Less channel and card fees</td><td class="neg">&minus;$85.65</td></tr>
+      <tr><td>Less 777 Property commission (25% of $2,945.00)</td><td class="neg">&minus;$736.25</td></tr>
+      <tr><td>Less cleaning (5 turnovers at $85.00)</td><td class="neg">&minus;$425.00</td></tr>
+      <tr><td>Less guest supplies restock</td><td class="neg">&minus;$38.50</td></tr>
+      <tr class="total"><td>Net payout to you</td><td>$1,659.60</td></tr>
+    </table>
+    <p class="small muted mt-1 mb-0" style="text-align:right">Paying to account ending 4471 on 7 Dec 2026. Statement format and fee basis to confirm.</p>
+  </div>
+</div>
+
+<div class="cols-2">
+  <div class="card" id="messages">
+    <div class="card-head"><h2>Messages</h2><span class="sub">With the 777 team</span></div>
+    <div class="card-body" id="thread">
+      <div class="msg" style="border-left:3px solid var(--green-2);padding:4px 0 4px 12px;margin-bottom:14px"><div class="small muted">Mac, 777 Property &middot; 20 Nov 2026, 2:14 pm</div><div>Hi Sarah, the dishwasher at the cottage was fixed this morning. The invoice is in your Property File and it'll come off the November statement.</div></div>
+      <div class="msg" style="border-left:3px solid var(--line-2);padding:4px 0 4px 12px;margin-bottom:14px"><div class="small muted">You &middot; 20 Nov 2026, 4:02 pm</div><div>Great, thanks Mac. Can you block out Christmas for us please?</div></div>
+      <div class="msg" style="border-left:3px solid var(--green-2);padding:4px 0 4px 12px;margin-bottom:14px"><div class="small muted">Mac, 777 Property &middot; 20 Nov 2026, 4:30 pm</div><div>Done, 24 to 28 Dec is blocked on all channels. Enjoy!</div></div>
+    </div>
+    <div class="card-body" style="border-top:1px solid var(--line)">
+      <form id="msg-form" class="form" novalidate style="gap:10px"><label class="sr-only" for="msg-text">Message</label><textarea id="msg-text" rows="2" style="min-height:70px" placeholder="Write a message to the team" required></textarea><div><button class="btn btn-sm" type="submit">Send</button></div></form>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h2>Your property</h2><a class="btn-link" href="property-file.html">Open Property File</a></div>
+    <div class="card-body">
+      <dl class="dl">
+        <dt>Property</dt><dd>Pirongia View Cottage</dd>
+        <dt>Management</dt><dd>Short-stay, 25% commission</dd>
+        <dt>Listed on</dt><dd>Airbnb, 777 Property direct</dd>
+        <dt>Pre-season check</dt><dd>Next due 15 Mar 2027</dd>
+        <dt>Insurance</dt><dd>Expires 30 Jun 2027</dd>
+        <dt>Your manager</dt><dd>Mac</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+
+  </main>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/portal.js"></script>
+</body>
+</html>

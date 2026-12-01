@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Property File | 777 Property</title>
+<meta name="description" content="Sample portal for 777 Property.">
+<meta name="theme-color" content="#22402f">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="portal-body">
+<div class="sample-banner"><div class="wrap-fluid"><span><strong>Sample data, for demonstration.</strong> Names, addresses and figures are made up.</span><span><a href="index.html">Switch portal</a> &nbsp;|&nbsp; <a href="../index.html">Back to website</a></span></div></div>
+<div class="app-bar"><div class="wrap-fluid">
+  <a class="wordmark" href="index.html">777 Property <span>Property File</span></a>
+  <div class="app-user"><span class="who">Signed in as Mac (staff)</span><a href="index.html">Sign out</a></div>
+</div></div>
+<div class="app">
+  <aside class="app-side">
+    <h5>Property File</h5>
+    <nav aria-label="Portal"><a href="#top" class="active">Overview</a><a href="#inspections">Inspections</a><a href="#tenancy">Tenancy</a><a href="#documents">Documents</a><a href="#maintenance">Maintenance</a><a href="#timeline">Timeline</a><a href="owner.html">Owner view</a><a href="tenant.html">Tenant view</a></nav>
+    <div class="prop-select">Property<br><strong style="color:var(--ink)">12 Sample Street</strong></div>
+  </aside>
+  <main class="app-main" id="top">
+
+<div class="prop-header">
+  <div class="photo " ><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=600&q=72" alt="The rental property" loading="lazy" width="600" height="396"><span class="photo-tag">Sample photo</span></div>
+  <div class="ph-body">
+    <div class="small muted">Property File</div>
+    <h1>12 Sample Street, Te Awamutu 3800</h1>
+    <div class="small"><span class="status ok">Tenanted</span> &nbsp; 3 bedrooms, 1 bathroom, single garage</div>
+    <dl class="dl">
+      <dt>Owner</dt><dd>R &amp; J Thompson</dd>
+      <dt>Management</dt><dd>Long-term rental, 6% management fee</dd>
+      <dt>Current tenants</dt><dd>Jess Walker and Tom Walker, since 22 Jan 2026</dd>
+      <dt>Rent</dt><dd>$560 per week &middot; Bond $2,240.00</dd>
+      <dt>Property manager</dt><dd>Mac</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="next-insp" id="inspections">
+  <div class="count"><b id="insp-days">44</b><span>days to go</span></div>
+  <div>
+    <h2>Next inspection</h2>
+    <div class="when" id="insp-when">Thu 14 Jan 2027, 10:00 am</div>
+    <p>Routine inspection with Mac. Tenant notice goes out 7 Jan 2027 (at least 48 hours' notice). Staff reminders 31 Dec and 12 Jan.</p>
+  </div>
+  <button class="btn btn-sm" type="button" id="resched-btn">Reschedule</button>
+</div>
+
+<div class="card">
+  <div class="card-head"><h2>Inspection reports</h2><span class="sub">6 reports, newest first. Routine inspections every 3 months.</span></div>
+  <div class="card-body flush"><table class="table stack"><thead><tr><th class="nowrap">Date</th><th>Type</th><th>Inspector</th><th>Condition</th><th class="wide">Summary</th><th></th></tr></thead><tbody><tr><td data-label="Date" class="nowrap">14 Oct 2026</td><td data-label="Type"><span class="tag">Routine</span></td><td data-label="Inspector">Mac</td><td data-label="Condition"><span class="status ok">Good</span></td><td data-label="Summary" class="wide">Tidy and well looked after. Heat pump filter due for a clean, booked with the tenant's okay.</td><td data-label=""><button class="btn-link" type="button" data-report="r1">View report</button></td></tr><tr><td data-label="Date" class="nowrap">15 Jul 2026</td><td data-label="Type"><span class="tag">Routine</span></td><td data-label="Inspector">Jake</td><td data-label="Condition"><span class="status ok">Good</span></td><td data-label="Summary" class="wide">No issues. Smoke alarms tested and all working. Gardens tidy.</td><td data-label=""><button class="btn-link" type="button" data-report="r2">View report</button></td></tr><tr><td data-label="Date" class="nowrap">16 Apr 2026</td><td data-label="Type"><span class="tag">Routine</span></td><td data-label="Inspector">Mac</td><td data-label="Condition"><span class="status warn">Fair</span></td><td data-label="Summary" class="wide">Some mould on the bathroom ceiling. Extractor fan quote approved by owner, installed 28 Apr.</td><td data-label=""><button class="btn-link" type="button" data-report="r3">View report</button></td></tr><tr><td data-label="Date" class="nowrap">22 Jan 2026</td><td data-label="Type"><span class="tag">Ingoing</span></td><td data-label="Inspector">Mac</td><td data-label="Condition"><span class="status ok">Good</span></td><td data-label="Summary" class="wide">Ingoing inspection for J &amp; T Walker, 41 photos. Signed by tenants.</td><td data-label=""><button class="btn-link" type="button" data-report="r4">View report</button></td></tr><tr><td data-label="Date" class="nowrap">15 Dec 2025</td><td data-label="Type"><span class="tag">Outgoing</span></td><td data-label="Inspector">Harry</td><td data-label="Condition"><span class="status warn">Fair</span></td><td data-label="Summary" class="wide">End of A &amp; L Patel tenancy. Carpet clean needed in bedroom 2, agreed with tenants.</td><td data-label=""><button class="btn-link" type="button" data-report="r5">View report</button></td></tr><tr><td data-label="Date" class="nowrap">12 Feb 2024</td><td data-label="Type"><span class="tag">Ingoing</span></td><td data-label="Inspector">Mac</td><td data-label="Condition"><span class="status ok">Good</span></td><td data-label="Summary" class="wide">Ingoing inspection for A &amp; L Patel, 36 photos.</td><td data-label=""><button class="btn-link" type="button" data-report="r6">View report</button></td></tr></tbody></table></div>
+</div>
+
+<div class="cols-main">
+  <div>
+    <div class="card" id="tenancy">
+      <div class="card-head"><h2>Tenancy agreement</h2><span class="sub">Current and past</span></div>
+      <div class="card-body flush">
+        <table class="table stack"><thead><tr><th>Tenants</th><th class="wide">Term</th><th>Rent</th><th>Bond</th><th>Agreement</th></tr></thead><tbody><tr><td data-label="Tenants">J &amp; T Walker <span class='status ok' style='margin-left:6px'>Current</span></td><td data-label="Term" class="wide">22 Jan 2026 to 21 Jan 2027, fixed term</td><td data-label="Rent">$560 / week</td><td data-label="Bond">$2,240.00, ref 0012345</td><td data-label="Agreement"><button class='btn-link' type='button' data-doc='agreement' data-title='Tenancy agreement: J &amp; T Walker'>Signed 15 Jan 2026</button></td></tr><tr><td data-label="Tenants">A &amp; L Patel</td><td data-label="Term" class="wide">12 Feb 2024 to 15 Dec 2025</td><td data-label="Rent">$530 / week</td><td data-label="Bond">$2,120.00, refunded</td><td data-label="Agreement"><button class='btn-link' type='button' data-doc='agreement' data-title='Tenancy agreement: A &amp; L Patel'>Signed 5 Feb 2024</button></td></tr></tbody></table>
+      </div>
+    </div>
+    <div class="card" id="documents">
+      <div class="card-head"><h2>Documents</h2><button class="btn btn-outline btn-sm" type="button" id="upload-btn">Upload document</button></div>
+      <div class="card-body flush" id="doc-list"><div class="doc-group"><h3>Tenancy agreements</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Tenancy agreement: J &amp; T Walker (current)</div><div class="doc-meta">Signed 15 Jan 2026 &middot; Visible to: Owner, tenant</div></div><button class="btn-link" type="button" data-doc="file" data-title="Tenancy agreement: J &amp; T Walker (current)">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Tenancy agreement: A &amp; L Patel (ended 15 Dec 2025)</div><div class="doc-meta">Signed 5 Feb 2024 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Tenancy agreement: A &amp; L Patel (ended 15 Dec 2025)">View</button></div></div><div class="doc-group"><h3>Bond lodgement</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Bond lodgement: $2,240.00, ref 0012345</div><div class="doc-meta">Lodged 23 Jan 2026 &middot; Visible to: Owner, tenant</div></div><button class="btn-link" type="button" data-doc="file" data-title="Bond lodgement: $2,240.00, ref 0012345">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Bond refund form: A &amp; L Patel</div><div class="doc-meta">19 Dec 2025 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Bond refund form: A &amp; L Patel">View</button></div></div><div class="doc-group"><h3>Healthy homes</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Healthy homes compliance statement</div><div class="doc-meta">10 Jan 2026 &middot; Visible to: Owner, tenant</div></div><button class="btn-link" type="button" data-doc="file" data-title="Healthy homes compliance statement">View</button></div></div><div class="doc-group"><h3>Insurance</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Landlord insurance policy</div><div class="doc-meta">Uploaded 1 Jul 2026 &middot; Visible to: Owner &middot; <span class="exp-warn" data-expiry="2027-06-30">Expires 30 Jun 2027</span></div></div><button class="btn-link" type="button" data-doc="file" data-title="Landlord insurance policy">View</button></div></div><div class="doc-group"><h3>Compliance</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Smoke alarm check</div><div class="doc-meta">15 Jul 2026 &middot; Visible to: Owner, tenant &middot; <span>Next due Jul 2027</span></div></div><button class="btn-link" type="button" data-doc="file" data-title="Smoke alarm check">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Insulation statement</div><div class="doc-meta">10 Jan 2024 &middot; Visible to: Owner, tenant</div></div><button class="btn-link" type="button" data-doc="file" data-title="Insulation statement">View</button></div></div><div class="doc-group"><h3>Maintenance invoices</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Heat pump service: $165.00</div><div class="doc-meta">30 Oct 2026 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Heat pump service: $165.00">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Gutter clean: $230.00</div><div class="doc-meta">12 Sep 2026 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Gutter clean: $230.00">View</button></div><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Bathroom extractor fan installed: $385.00</div><div class="doc-meta">28 Apr 2026 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Bathroom extractor fan installed: $385.00">View</button></div></div><div class="doc-group"><h3>Management agreement</h3><div class="doc-row"><span class="doc-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg></span><div><div>Property management agreement, 6%</div><div class="doc-meta">Signed 10 Jan 2024 &middot; Visible to: Owner</div></div><button class="btn-link" type="button" data-doc="file" data-title="Property management agreement, 6%">View</button></div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="card" id="maintenance">
+      <div class="card-head"><h2>Open maintenance</h2></div>
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;gap:10px"><strong>Dripping kitchen tap</strong><span class="status info">Contractor booked</span></div>
+        <div class="small muted">MR-1046, logged by tenant 26 Nov 2026. Plumber booked for 3 Dec 2026.</div>
+      </div>
+    </div>
+    <div class="card" id="timeline">
+      <div class="card-head"><h2>Timeline</h2></div>
+      <ul class="timeline"><li><time>26 Nov 2026</time><span>Maintenance logged by tenant: dripping kitchen tap</span></li><li><time>30 Oct 2026</time><span>Invoice added: heat pump service, $165.00</span></li><li><time>14 Oct 2026</time><span>Routine inspection done by Mac. Condition: Good</span></li><li><time>12 Sep 2026</time><span>Maintenance done: gutter clean</span></li><li><time>15 Jul 2026</time><span>Routine inspection done by Jake. Smoke alarms tested</span></li><li><time>1 Jul 2026</time><span>Landlord insurance renewed to 30 Jun 2027</span></li><li><time>28 Apr 2026</time><span>Maintenance done: bathroom extractor fan installed</span></li><li><time>16 Apr 2026</time><span>Routine inspection done by Mac. Condition: Fair</span></li><li><time>22 Jan 2026</time><span>Tenancy started: J &amp; T Walker, $560 per week</span></li><li><time>15 Dec 2025</time><span>Tenancy ended: A &amp; L Patel</span></li><li><time>10 Jan 2024</time><span>Management agreement signed, 6% fee</span></li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="resched-modal" role="dialog" aria-modal="true" aria-labelledby="rs-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="rs-title">Reschedule inspection</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <form class="form" id="resched-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="rs-date">Date</label><input id="rs-date" type="date" required value="2027-01-21" min="2026-12-03"></div>
+          <div class="field"><label for="rs-time">Time</label><select id="rs-time"><option>9:00 am</option><option selected>10:00 am</option><option>11:00 am</option><option>1:00 pm</option><option>2:00 pm</option><option>3:00 pm</option></select></div>
+        </div>
+        <p class="form-note mb-0">The tenant gets a new notice automatically, at least 48 hours before.</p>
+        <button class="btn" type="submit">Save new date</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="up-title">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="up-title">Upload document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body">
+      <form class="form" id="upload-form" novalidate>
+        <div class="field"><label for="up-title-in">Title</label><input id="up-title-in" type="text" required placeholder="Plumber invoice, kitchen tap"></div>
+        <div class="form-grid">
+          <div class="field"><label for="up-cat">Category</label><select id="up-cat"><option>Tenancy agreements</option><option>Bond lodgement</option><option>Healthy homes</option><option>Insurance</option><option>Compliance</option><option>Maintenance invoices</option><option>Management agreement</option><option>Photos</option><option>Other</option></select></div>
+          <div class="field"><label for="up-vis">Who can see it</label><select id="up-vis"><option>Staff only</option><option selected>Owner</option><option>Owner, tenant</option></select></div>
+        </div>
+        <div class="field"><label for="up-file">File</label><div class="file-drop"><input id="up-file" type="file" accept=".pdf,image/*"></div></div>
+        <p class="form-note mb-0">Demo: the file stays on your device. In the real portal it is stored privately and only shown to the people you choose.</p>
+        <button class="btn" type="submit">Upload</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+  </main>
+</div>
+<div class="modal" id="doc-modal" role="dialog" aria-modal="true" aria-labelledby="doc-title">
+  <div class="modal-card wide">
+    <div class="modal-head"><h3 id="doc-title">Document</h3><button class="modal-close" type="button" data-close aria-label="Close">&times;</button></div>
+    <div class="modal-body" id="doc-body"></div>
+  </div>
+</div>
+<script src="../assets/app.js"></script>
+<script src="../assets/portal.js"></script>
+</body>
+</html>
