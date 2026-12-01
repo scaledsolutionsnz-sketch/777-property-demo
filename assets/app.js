@@ -106,6 +106,9 @@
         }
       },
       setup: function (p) {
+        // While a calendar is open, the floating tour card steps aside so it never covers the dates.
+        p.on("show", function () { document.body.classList.add("picker-open"); });
+        p.on("hide", function () { document.body.classList.remove("picker-open"); });
         p.on("select", function (e) { if (o.onSelect) o.onSelect(e.detail.start ? e.detail.start.toJSDate() : null, e.detail.end ? e.detail.end.toJSDate() : null); });
         p.on("view", function (e) {
           var d = e.detail;

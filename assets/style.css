@@ -1286,3 +1286,9 @@ body.footer-in-view .tour-card, body.footer-in-view .tour-launch { opacity: 0; p
 .sync-st b { font-weight: 500; }
 .sync-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px rgba(47,107,71,.18); }
 @media (max-width: 640px) { .sync-list { padding: 4px 14px 10px; } }
+
+/* Let the home search date picker hang below the hero instead of being cut off; only the photos are cropped */
+.hero { overflow: visible; z-index: 3; }
+.hero-media { overflow: hidden; }
+.hero-content { z-index: 5; }
+body.picker-open .tour-card, body.picker-open .tour-launch { opacity: 0; pointer-events: none; }
