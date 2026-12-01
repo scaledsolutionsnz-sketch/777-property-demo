@@ -14,8 +14,8 @@
     { url: "portal/tenant.html#maintenance", page: "portal/tenant.html", spot: "#maintenance", t: "Tenant repair requests", d: "Tenants log a repair with a photo and how urgent it is, then track it through to done." },
     { url: "long-term.html#calculator", page: "long-term.html", spot: "#calculator", t: "Cash flow calculator", d: "Landlords can test a rental's cash flow with the 6% + GST fee built in. That's the end of the tour." }
   ];
-  var get = function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
-  var set = function (v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage blocked: tour still works on this page */ } };
+  var get = function () { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  var set = function (v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage blocked: tour still works on this page */ } };
   var st = get();
   var here = location.pathname.replace(/\/+$/, "/index.html");
   var onStep = function (s) { return here.slice(-s.page.length) === s.page && (!s.q || location.search.indexOf(s.q) > -1); };
@@ -28,7 +28,7 @@
     mark(true);
     css.innerHTML = '<div class="tour-launch"><button type="button" class="tl-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>Take the tour</button><button type="button" class="tl-x" aria-label="Hide the tour button">&times;</button></div>';
     css.querySelector(".tl-go").addEventListener("click", function () { st = { on: true, i: -1 }; set(st); panel(); });
-    css.querySelector(".tl-x").addEventListener("click", function () { st = { hide: true }; set(st); css.innerHTML = ""; mark(false); });
+    css.querySelector(".tl-x").addEventListener("click", function () { css.innerHTML = ""; mark(false); });
   }
 
   function go(i) {
@@ -37,7 +37,7 @@
     if (onStep(s)) { panel(); return; }
     location.href = ROOT + s.url;
   }
-  function end() { st = { done: true }; set(st); css.innerHTML = ""; document.querySelectorAll(".tour-spot").forEach(function (e) { e.classList.remove("tour-spot"); }); launcher(); }
+  function end() { st = {}; set(st); css.innerHTML = ""; document.querySelectorAll(".tour-spot").forEach(function (e) { e.classList.remove("tour-spot"); }); launcher(); }
 
   function panel() {
     var i = st.i, s = STEPS[i], intro = i < 0, there = !intro && onStep(s);
@@ -57,7 +57,7 @@
     if (q(".tc-next")) q(".tc-next").addEventListener("click", function () { go(i + 1); });
     if (q(".tc-back")) q(".tc-back").addEventListener("click", function () { go(i - 1); });
     if (q(".tc-here")) q(".tc-here").addEventListener("click", function () { go(i); });
-    if (q(".tc-end")) q(".tc-end").addEventListener("click", function () { st = { done: true }; set(st); location.href = ROOT + "index.html"; });
+    if (q(".tc-end")) q(".tc-end").addEventListener("click", function () { st = { finished: true }; set(st); location.href = ROOT + "index.html"; });
     if (there && s.spot) {
       var el = document.querySelector(s.spot);
       if (el) {
@@ -71,5 +71,10 @@
     }
   }
 
-  if (st.on) panel(); else if (!st.hide) launcher();
+  var isHome = location.pathname === "/" || location.pathname === "/index.html";
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  var fresh = nav.type === "reload" || !document.referrer || document.referrer.indexOf(location.host) < 0;
+  if (st.on && !(isHome && fresh)) panel();
+  else if (isHome && !st.finished) { st = { on: true, i: -1 }; set(st); panel(); }
+  else { if (st.finished && isHome) { st = {}; set(st); } launcher(); }
 })();
